@@ -1,0 +1,8 @@
+$breakpoint-laptop-l: 960px;
+
+// Mixin for large laptop and up (961px and above)
+@mixin from-laptop-l {
+  @media (min-width: #{($breakpoint-laptop-l + 1px)}) {
+    @content;
+  }
+}

@@ -1,0 +1,46 @@
+<div class="kana-chart">
+  @for (table of tables(); track table.id) {
+    <section class="kana-chart__section">
+      @let titleId = 'kana-chart-' + script() + '-' + table.id;
+      <h3 class="kana-chart__title" [id]="titleId">{{ table.titleKey | translate }}</h3>
+      <!-- Focusable so keyboard users can scroll wide tables sideways (Safari does not do this itself). -->
+      <ng-scrollbar
+        class="kana-chart__scroll"
+        orientation="horizontal"
+        tabindex="0"
+        role="region"
+        [attr.aria-labelledby]="titleId"
+      >
+        <table class="kana-chart__table" [attr.aria-labelledby]="titleId">
+          <thead>
+            <tr>
+              <th class="kana-chart__corner" scope="col"></th>
+              @for (column of table.columns; track column.key) {
+                <th class="kana-chart__col" scope="col">{{ column.key }}</th>
+              }
+            </tr>
+          </thead>
+          <tbody>
+            @for (line of table.lines; track line; let i = $index) {
+              <tr>
+                <th class="kana-chart__line" scope="row">{{ line }}</th>
+                @for (column of table.columns; track column.key) {
+                  @if (column.cells[i]; as char) {
+                    <td class="kana-chart__cell">
+                      <span class="kana-chart__glyph kana-font--{{ settings.font() }}" lang="ja">{{
+                        char.glyph
+                      }}</span>
+                      <span class="kana-chart__romaji">{{ char.romaji[0] }}</span>
+                    </td>
+                  } @else {
+                    <td class="kana-chart__gap"></td>
+                  }
+                }
+              </tr>
+            }
+          </tbody>
+        </table>
+      </ng-scrollbar>
+    </section>
+  }
+</div>

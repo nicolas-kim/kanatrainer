@@ -1,0 +1,63 @@
+<section class="options-panel">
+  <h2 class="options-panel__title">{{ 'options.title' | translate }}</h2>
+
+  <div class="options-panel__font">
+    <h3 class="options-panel__label" [id]="fontLabelId">{{ 'options.font' | translate }}</h3>
+    <p-selectbutton
+      [options]="fontOptions"
+      optionValue="value"
+      [allowEmpty]="false"
+      [fluid]="true"
+      styleClass="kat-selectbutton-compact"
+      [ariaLabelledBy]="fontLabelId"
+      [ngModel]="settings.font()"
+      (onChange)="setFont($event.value)"
+    >
+      <ng-template #item let-option>
+        <span class="options-panel__font-option">
+          <span class="options-panel__font-sample kana-font--{{ option.value }}" lang="ja">あ</span>
+          {{ option.labelKey | translate }}
+        </span>
+      </ng-template>
+    </p-selectbutton>
+  </div>
+
+  <div class="options-panel__hint">
+    <p-togglebutton
+      [ngModel]="settings.showHint()"
+      [onLabel]="'options.hintOn' | translate"
+      [offLabel]="'options.hintOff' | translate"
+      onIcon="pi pi-eye"
+      offIcon="pi pi-eye-slash"
+      (onChange)="settings.toggleHint()"
+    />
+  </div>
+
+  <div class="options-panel__reset-area">
+    @if (confirming()) {
+      <p class="options-panel__prompt">{{ 'options.confirmPrompt' | translate }}</p>
+      <p-button
+        styleClass="options-panel__confirm"
+        severity="danger"
+        [label]="'options.confirm' | translate"
+        (onClick)="confirmReset()"
+      />
+      <p-button
+        styleClass="options-panel__cancel"
+        severity="secondary"
+        variant="outlined"
+        [label]="'options.cancel' | translate"
+        (onClick)="cancelReset()"
+      />
+    } @else {
+      <p-button
+        styleClass="options-panel__reset"
+        severity="secondary"
+        variant="outlined"
+        icon="pi pi-refresh"
+        [label]="'options.resetStats' | translate"
+        (onClick)="startReset()"
+      />
+    }
+  </div>
+</section>

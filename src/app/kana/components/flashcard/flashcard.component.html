@@ -1,0 +1,72 @@
+<section class="flashcard">
+  <dl class="flashcard__stats">
+    <div class="flashcard__stat flashcard__score">
+      <dt>{{ 'flashcard.score' | translate }}</dt>
+      <dd>{{ quiz.score() }}</dd>
+    </div>
+    <div class="flashcard__stat flashcard__streak">
+      <dt>{{ 'flashcard.streak' | translate }}</dt>
+      <dd>{{ quiz.streak() }}</dd>
+    </div>
+  </dl>
+
+  @if (quiz.current(); as question) {
+    <div class="flashcard__sheet">
+      <span
+        class="flashcard__glyph kana-font--{{ settings.font() }}"
+        [class.flashcard__glyph--compound]="question.char.glyph.length > 1"
+        lang="ja"
+        >{{ question.char.glyph }}</span
+      >
+    </div>
+
+    @if (settings.showHint()) {
+      <p class="flashcard__hint">
+        {{
+          'flashcard.hint'
+            | translate
+              : {
+                  script: ('scripts.' + question.char.script | translate),
+                  row: ('kana.rows.' + question.char.row | translate),
+                }
+        }}
+      </p>
+    }
+
+    <div class="flashcard__answer">
+      <input
+        #answerInput
+        pInputText
+        class="flashcard__input"
+        type="text"
+        autocomplete="off"
+        autocapitalize="off"
+        spellcheck="false"
+        [attr.aria-label]="'flashcard.inputLabel' | translate"
+        [placeholder]="'flashcard.inputPlaceholder' | translate"
+        (input)="onInput(answerInput, $event)"
+        (compositionend)="onInput(answerInput, $event)"
+        (keydown.enter)="onEnter(answerInput, $event)"
+      />
+      <p-button
+        styleClass="flashcard__skip"
+        severity="secondary"
+        variant="outlined"
+        size="large"
+        [label]="'flashcard.skip' | translate"
+        (onClick)="onSkip()"
+      />
+    </div>
+
+    <p class="flashcard__reveal-slot" aria-live="polite">
+      @if (revealed(); as missed) {
+        <span class="flashcard__reveal-label">{{ 'flashcard.answer' | translate }}</span>
+        <span class="flashcard__reveal-glyph" lang="ja">{{ missed.glyph }}</span>
+        <span class="flashcard__reveal">{{ missed.romaji[0] }}</span>
+      }
+    </p>
+  } @else {
+    <div class="flashcard__sheet"></div>
+    <p class="flashcard__empty">{{ 'flashcard.emptyState' | translate }}</p>
+  }
+</section>

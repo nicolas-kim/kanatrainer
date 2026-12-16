@@ -1,0 +1,38 @@
+/* To learn more about Typescript configuration file: https://www.typescriptlang.org/docs/handbook/tsconfig-json.html. */
+/* To learn more about Angular compiler options: https://angular.dev/reference/configs/angular-compiler-options. */
+{
+  "compileOnSave": false,
+  "compilerOptions": {
+    "paths": {
+      "*": ["./src/*"]
+    },
+    "outDir": "./dist/out-tsc",
+    "target": "ES2022",
+    "module": "preserve",
+    "lib": ["dom.iterable", "dom", "ES2023"],
+    "esModuleInterop": true,
+    "declaration": false,
+    "sourceMap": true,
+    "importHelpers": true,
+    "isolatedModules": true,
+    "experimentalDecorators": true,
+    "strict": true,
+    "noImplicitOverride": true,
+    "noImplicitReturns": true,
+    "noFallthroughCasesInSwitch": true,
+    "noPropertyAccessFromIndexSignature": true,
+    "skipLibCheck": true,
+    "forceConsistentCasingInFileNames": true,
+    "typeRoots": ["node_modules/@types", "node_modules/primeng"],
+    "types": ["jest", "node"]
+  },
+  "angularCompilerOptions": {
+    "allowSyntheticDefaultImports": true,
+    "enableI18nLegacyMessageIdFormat": false,
+    "strictInjectionParameters": true,
+    "strictInputAccessModifiers": true,
+    "typeCheckHostBindings": true,
+    "strictTemplates": true,
+    "strictStandalone": true
+  }
+}

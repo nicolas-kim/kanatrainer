@@ -1,0 +1,35 @@
+export enum KanaRow {
+  // Gojuon
+  Vowel = 'vowel',
+  K = 'k',
+  S = 's',
+  T = 't',
+  N = 'n',
+  H = 'h',
+  M = 'm',
+  Y = 'y',
+  R = 'r',
+  W = 'w',
+  NN = 'nn',
+  // Dakuten / handakuten
+  G = 'g',
+  Z = 'z',
+  D = 'd',
+  B = 'b',
+  P = 'p',
+  // Yoon combos
+  KY = 'ky',
+  SY = 'sy',
+  TY = 'ty',
+  NY = 'ny',
+  HY = 'hy',
+  MY = 'my',
+  RY = 'ry',
+  GY = 'gy',
+  JY = 'jy',
+  DY = 'dy',
+  BY = 'by',
+  PY = 'py',
+  // Extended katakana (foreign-sound combinations)
+  Extended = 'extended',
+}

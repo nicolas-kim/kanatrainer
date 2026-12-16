@@ -1,0 +1,78 @@
+<section class="kana-grid">
+  <h2 class="kana-grid__title">{{ 'grid.title' | translate }}</h2>
+  @for (section of sections; track section.script) {
+    @let scriptName = 'scripts.' + section.script | translate;
+    <div class="kana-grid__script-header">
+      <h3 class="kana-grid__script">{{ scriptName }}</h3>
+      <div class="kana-grid__bulk">
+        <p-button
+          styleClass="kana-grid__all"
+          severity="secondary"
+          variant="text"
+          size="small"
+          [label]="'grid.all' | translate"
+          [ariaLabel]="'grid.allLabel' | translate: { script: scriptName }"
+          (onClick)="selection.setRows(section.script, true)"
+        />
+        <p-button
+          styleClass="kana-grid__none"
+          severity="secondary"
+          variant="text"
+          size="small"
+          [label]="'grid.none' | translate"
+          [ariaLabel]="'grid.noneLabel' | translate: { script: scriptName }"
+          (onClick)="selection.setRows(section.script, false)"
+        />
+        @if (section.script !== Script.Kanji) {
+          <p-button
+            styleClass="kana-grid__chart"
+            severity="secondary"
+            variant="text"
+            size="small"
+            icon="pi pi-table"
+            [label]="'chart.open' | translate"
+            [ariaLabel]="'chart.openLabel' | translate: { script: scriptName }"
+            (onClick)="openChart(section.script, $event)"
+          />
+        }
+      </div>
+    </div>
+    <div class="kana-grid__rows">
+      @for (group of section.groups; track group.row) {
+        <p-togglebutton
+          styleClass="kat-togglebutton-tile"
+          [ngModel]="selection.isActive(group.script, group.row)"
+          (onChange)="selection.toggleRow(group.script, group.row)"
+        >
+          <ng-template #content>
+            <span class="kana-grid__tile-glyph kana-font--{{ settings.font() }}" lang="ja">{{
+              group.chars[0].glyph
+            }}</span>
+            <!-- &ngsp; keeps a space between glyph and label in the accessible name -->
+            &ngsp;
+            <span class="kana-grid__tile-label">{{ group.labelKey | translate }}</span>
+          </ng-template>
+        </p-togglebutton>
+      }
+    </div>
+  }
+
+  @let chartScriptName = 'scripts.' + chartScript() | translate;
+  <p-dialog
+    styleClass="kana-grid__chart-dialog kat-dialog-scrollbar"
+    [visible]="chartOpen()"
+    (visibleChange)="chartOpen.set($event)"
+    (onHide)="onChartHide()"
+    [modal]="true"
+    [dismissableMask]="true"
+    [draggable]="false"
+    [resizable]="false"
+    [header]="'chart.title' | translate: { script: chartScriptName }"
+    [closeAriaLabel]="'chart.close' | translate"
+    [style]="{ width: 'fit-content', maxWidth: '96vw' }"
+  >
+    <ng-scrollbar class="kana-grid__chart-scroll" appearance="compact">
+      <kat-kana-chart class="kana-grid__chart-body" [script]="chartScript()" />
+    </ng-scrollbar>
+  </p-dialog>
+</section>

@@ -1,0 +1,15 @@
+<section class="stats-view">
+  <h2 class="stats-view__title">{{ 'stats.title' | translate }}</h2>
+  @if (cells().length > 0) {
+    <div class="stats-view__grid">
+      @for (cell of cells(); track cell.glyph) {
+        <div class="stats-view__cell" [style.--accuracy]="cell.accuracy + '%'">
+          <span class="stats-view__glyph" lang="ja">{{ cell.glyph }}</span>
+          <span class="stats-view__accuracy">{{ cell.accuracy }}%</span>
+        </div>
+      }
+    </div>
+  } @else {
+    <p class="stats-view__empty">{{ 'stats.empty' | translate }}</p>
+  }
+</section>

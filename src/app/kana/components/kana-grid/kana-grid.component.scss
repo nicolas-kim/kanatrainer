@@ -1,0 +1,42 @@
+.kana-grid {
+  &__script-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--kat-space-2);
+    margin: var(--kat-space-4) 0 var(--kat-space-2);
+  }
+
+  &__script {
+    margin: 0;
+  }
+
+  &__bulk {
+    display: flex;
+    gap: var(--kat-space-1);
+  }
+
+  &__rows {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(4.5rem, 1fr));
+    gap: var(--kat-space-2);
+  }
+
+  &__tile-glyph {
+    font-size: var(--kat-text-lg);
+    line-height: 1.2;
+  }
+
+  &__tile-label {
+    font-weight: 400;
+    font-size: var(--kat-text-xs);
+    line-height: 1.2;
+    white-space: nowrap;
+  }
+
+  // The dialog content has no padding (see dialog preset) so the scrollbar sits at the popup edge.
+  &__chart-body {
+    display: block;
+    padding: var(--p-dialog-content-padding);
+  }
+}

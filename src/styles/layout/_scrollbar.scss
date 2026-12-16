@@ -1,0 +1,32 @@
+@use 'sass:map';
+@use 'ngx-scrollbar' as scrollbar;
+
+$_base: (
+  container-offset: 2px,
+  track-color: transparent,
+  track-thickness: 5px,
+  track-hover-thickness: 8px,
+  thumb-active-color: var(--p-surface-500),
+);
+
+@mixin scrollbar-theme($overrides) {
+  @include scrollbar.ng-scrollbar-overrides(map.merge($_base, $overrides));
+}
+
+:root {
+  @include scrollbar-theme(
+    (
+      thumb-color: var(--p-surface-300),
+      thumb-hover-color: var(--p-surface-400),
+    )
+  );
+
+  @media (prefers-color-scheme: dark) {
+    @include scrollbar-theme(
+      (
+        thumb-color: var(--p-surface-700),
+        thumb-hover-color: var(--p-surface-600),
+      )
+    );
+  }
+}

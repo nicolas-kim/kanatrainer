@@ -1,0 +1,96 @@
+{
+  "title": "Kana Trainer",
+  "trainer": {
+    "title": "Trainer"
+  },
+  "kanji": {
+    "title": "Kanji",
+    "comingSoon": "Kanji practice is coming soon."
+  },
+  "scripts": {
+    "hiragana": "Hiragana",
+    "katakana": "Katakana",
+    "kanji": "Kanji"
+  },
+  "fonts": {
+    "noto-sans": "Sans",
+    "noto-serif": "Serif",
+    "handwriting": "Handwritten",
+    "shippori-antique": "Antique"
+  },
+  "kana": {
+    "rows": {
+      "vowel": "Vowels",
+      "k": "K row",
+      "s": "S row",
+      "t": "T row",
+      "n": "N row",
+      "h": "H row",
+      "m": "M row",
+      "y": "Y row",
+      "r": "R row",
+      "w": "W row",
+      "nn": "Final N",
+      "g": "G row",
+      "z": "Z row",
+      "d": "D row",
+      "b": "B row",
+      "p": "P row",
+      "ky": "KY row",
+      "sy": "SH row",
+      "ty": "CH row",
+      "ny": "NY row",
+      "hy": "HY row",
+      "my": "MY row",
+      "ry": "RY row",
+      "gy": "GY row",
+      "jy": "J row",
+      "dy": "DY row",
+      "by": "BY row",
+      "py": "PY row",
+      "extended": "Extended"
+    }
+  },
+  "flashcard": {
+    "emptyState": "Pick at least one row to start practicing.",
+    "inputLabel": "Romaji",
+    "inputPlaceholder": "Type the romaji",
+    "skip": "Skip",
+    "score": "Score",
+    "streak": "Streak",
+    "answer": "Answer",
+    "hint": "{{script}}, {{row}}"
+  },
+  "grid": {
+    "title": "Rows to practice",
+    "all": "All",
+    "none": "None",
+    "allLabel": "Select all {{script}} rows",
+    "noneLabel": "Select none of the {{script}} rows"
+  },
+  "options": {
+    "title": "Options",
+    "font": "Kana typeface",
+    "hintOn": "Hint shown",
+    "hintOff": "Hint hidden",
+    "resetStats": "Reset stats",
+    "confirmPrompt": "Reset all stats? This can’t be undone.",
+    "confirm": "Reset",
+    "cancel": "Cancel"
+  },
+  "stats": {
+    "title": "Accuracy by kana",
+    "empty": "No answers yet. Accuracy for each kana you practice shows up here."
+  },
+  "chart": {
+    "open": "Chart",
+    "openLabel": "Show {{script}} chart",
+    "title": "{{script}} chart",
+    "close": "Close chart",
+    "tables": {
+      "basic": "Basic",
+      "combos": "Combos",
+      "extended": "Extended"
+    }
+  }
+}

@@ -1,0 +1,101 @@
+@use 'mixins/practice-square' as *;
+
+.flashcard {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: var(--kat-space-4);
+  margin: 0 auto;
+  max-width: 28rem;
+
+  &__stats {
+    display: flex;
+    justify-content: space-between;
+    margin: 0;
+
+    dt {
+      color: var(--kat-color-muted);
+      font-size: var(--kat-text-sm);
+    }
+
+    dd {
+      margin: 0;
+      font-weight: 700;
+      font-size: var(--kat-text-lg);
+      font-variant-numeric: tabular-nums;
+    }
+  }
+
+  &__stat {
+    display: flex;
+    align-items: baseline;
+    gap: var(--kat-space-2);
+  }
+
+  &__sheet {
+    @include practice-square($dash: 0.75rem, $line: 2px);
+
+    display: grid;
+    place-items: center;
+    container-type: inline-size;
+    border-radius: var(--kat-radius-sheet);
+
+  }
+
+  &__glyph {
+    font-size: 56cqi;
+    line-height: 1;
+
+    &--compound {
+      font-size: 40cqi;
+    }
+  }
+
+  &__hint {
+    margin: 0;
+    color: var(--kat-color-muted);
+    text-align: center;
+  }
+
+  &__answer {
+    display: flex;
+    gap: var(--kat-space-2);
+  }
+
+  &__input {
+    flex: 1;
+    min-width: 0;
+    font-size: var(--kat-text-lg);
+    text-align: center;
+  }
+
+  &__reveal-slot {
+    display: flex;
+    justify-content: center;
+    align-items: baseline;
+    gap: var(--kat-space-2);
+    margin: 0;
+    min-height: 2rem;
+  }
+
+  &__reveal-label {
+    color: var(--kat-color-muted);
+    font-size: var(--kat-text-sm);
+  }
+
+  &__reveal-glyph {
+    font-size: var(--kat-text-lg);
+  }
+
+  &__reveal {
+    color: var(--kat-color-miss);
+    font-weight: 700;
+    font-size: var(--kat-text-lg);
+  }
+
+  &__empty {
+    margin: 0;
+    color: var(--kat-color-muted);
+    text-align: center;
+  }
+}
