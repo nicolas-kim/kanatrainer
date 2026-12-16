@@ -5,6 +5,7 @@ import {
   ElementRef,
   inject,
   Injector,
+  input,
   signal,
 } from '@angular/core';
 import { FormsModule } from '@angular/forms';
@@ -16,6 +17,7 @@ import { ToggleButtonModule } from 'primeng/togglebutton';
 import { KanaFont } from 'app/kana/enums/kana-font.enum';
 import { SettingsService } from 'app/kana/services/settings.service';
 import { SrsStatsService } from 'app/kana/services/srs-stats.service';
+import { WordStatsService } from 'app/kana/services/word-stats.service';
 
 let nextId = 0;
 
@@ -29,8 +31,12 @@ let nextId = 0;
 export class OptionsPanelComponent {
   protected readonly settings = inject(SettingsService);
   private readonly srsStats = inject(SrsStatsService);
+  private readonly wordStats = inject(WordStatsService);
   private readonly host: ElementRef<HTMLElement> = inject(ElementRef);
   private readonly injector = inject(Injector);
+
+  /** `words` hides the kana-only hint toggle and resets word stats instead of kana stats. */
+  readonly variant = input<'kana' | 'words'>('kana');
 
   protected readonly fontLabelId = `kat-options-font-label-${nextId++}`;
   protected readonly fontOptions = Object.values(KanaFont).map((font) => ({
@@ -52,7 +58,7 @@ export class OptionsPanelComponent {
   }
 
   protected confirmReset(): void {
-    this.srsStats.reset();
+    (this.variant() === 'words' ? this.wordStats : this.srsStats).reset();
     this.closePrompt();
   }
 

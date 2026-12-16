@@ -16,18 +16,9 @@ import { InputTextModule } from 'primeng/inputtext';
 import { KanaChar } from 'app/kana/models/kana-char.model';
 import { QuizService } from 'app/kana/services/quiz.service';
 import { SettingsService } from 'app/kana/services/settings.service';
+import { isComposing } from 'app/kana/utils/ime.util';
 
 const REVEAL_DURATION_MS = 1500;
-/** keydown keyCode while an IME owns the key (Safari fires the confirming Enter after compositionend). */
-const IME_PROCESS_KEY_CODE = 229;
-
-/** True while a Japanese IME composition is in progress: the value is not a typed answer yet. */
-function isComposing(event: Event): boolean {
-  if (event instanceof KeyboardEvent) {
-    return event.isComposing || event.keyCode === IME_PROCESS_KEY_CODE;
-  }
-  return event instanceof InputEvent && event.isComposing;
-}
 
 @Component({
   selector: 'kat-flashcard',

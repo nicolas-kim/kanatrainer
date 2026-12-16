@@ -22,20 +22,27 @@
     </p-selectbutton>
   </div>
 
-  <div class="options-panel__hint">
-    <p-togglebutton
-      [ngModel]="settings.showHint()"
-      [onLabel]="'options.hintOn' | translate"
-      [offLabel]="'options.hintOff' | translate"
-      onIcon="pi pi-eye"
-      offIcon="pi pi-eye-slash"
-      (onChange)="settings.toggleHint()"
-    />
-  </div>
+  @if (variant() === 'kana') {
+    <div class="options-panel__hint">
+      <p-togglebutton
+        [ngModel]="settings.showHint()"
+        [onLabel]="'options.hintOn' | translate"
+        [offLabel]="'options.hintOff' | translate"
+        onIcon="pi pi-eye"
+        offIcon="pi pi-eye-slash"
+        (onChange)="settings.toggleHint()"
+      />
+    </div>
+  }
 
   <div class="options-panel__reset-area">
     @if (confirming()) {
-      <p class="options-panel__prompt">{{ 'options.confirmPrompt' | translate }}</p>
+      <p class="options-panel__prompt">
+        {{
+          (variant() === 'words' ? 'options.confirmPromptWords' : 'options.confirmPromptKana')
+            | translate
+        }}
+      </p>
       <p-button
         styleClass="options-panel__confirm"
         severity="danger"

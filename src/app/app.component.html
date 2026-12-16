@@ -3,6 +3,22 @@
   <header class="app-header">
     <span class="app-header__mark" lang="ja" aria-hidden="true">か</span>
     <h1 class="app-header__title">{{ 'title' | translate }}</h1>
+    <nav class="app-nav" [attr.aria-label]="'nav.label' | translate">
+      <a
+        class="app-nav__link"
+        [routerLink]="trainerPath"
+        routerLinkActive="app-nav__link--active"
+        ariaCurrentWhenActive="page"
+        >{{ 'nav.kana' | translate }}</a
+      >
+      <a
+        class="app-nav__link"
+        [routerLink]="wordsPath"
+        routerLinkActive="app-nav__link--active"
+        ariaCurrentWhenActive="page"
+        >{{ 'nav.words' | translate }}</a
+      >
+    </nav>
   </header>
   <router-outlet />
 </ng-scrollbar>

@@ -5,12 +5,14 @@ import { provideTranslateService } from '@ngx-translate/core';
 import { KanaFont } from 'app/kana/enums/kana-font.enum';
 import { SettingsService } from 'app/kana/services/settings.service';
 import { SrsStatsService } from 'app/kana/services/srs-stats.service';
+import { WordStatsService } from 'app/kana/services/word-stats.service';
 import { OptionsPanelComponent } from './options-panel.component';
 
 describe('OptionsPanelComponent', () => {
   let fixture: ComponentFixture<OptionsPanelComponent>;
   let settings: { font: unknown; showHint: unknown; setFont: jest.Mock; toggleHint: jest.Mock };
   let stats: { reset: jest.Mock };
+  let wordStats: { reset: jest.Mock };
 
   const el = (): HTMLElement => fixture.nativeElement as HTMLElement;
   const q = (sel: string): HTMLElement | null => el().querySelector(sel);
@@ -27,12 +29,14 @@ describe('OptionsPanelComponent', () => {
       toggleHint: jest.fn(),
     };
     stats = { reset: jest.fn() };
+    wordStats = { reset: jest.fn() };
     TestBed.configureTestingModule({
       imports: [OptionsPanelComponent],
       providers: [
         provideTranslateService(),
         { provide: SettingsService, useValue: settings },
         { provide: SrsStatsService, useValue: stats },
+        { provide: WordStatsService, useValue: wordStats },
       ],
     });
     fixture = TestBed.createComponent(OptionsPanelComponent);
@@ -120,5 +124,30 @@ describe('OptionsPanelComponent', () => {
     expect(stats.reset).not.toHaveBeenCalled();
     expect(q('.options-panel__confirm')).toBeNull();
     expect(q('.options-panel__reset')).not.toBeNull();
+  });
+
+  describe('words variant', () => {
+    beforeEach(() => {
+      fixture.componentRef.setInput('variant', 'words');
+      fixture.detectChanges();
+    });
+
+    it('words variant hides the hint toggle', () => {
+      expect(q('.options-panel__hint')).toBeNull();
+    });
+
+    it('words variant shows the words reset prompt', () => {
+      click('.options-panel__reset');
+
+      expect(q('.options-panel__prompt')?.textContent).toContain('options.confirmPromptWords');
+    });
+
+    it('words variant resets word stats only', () => {
+      click('.options-panel__reset');
+      click('.options-panel__confirm');
+
+      expect(wordStats.reset).toHaveBeenCalledTimes(1);
+      expect(stats.reset).not.toHaveBeenCalled();
+    });
   });
 });

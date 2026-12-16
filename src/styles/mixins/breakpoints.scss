@@ -6,3 +6,10 @@ $breakpoint-laptop-l: 960px;
     @content;
   }
 }
+
+// Mixin for below large laptop (960px and below): the stacked, single-column layout
+@mixin below-laptop-l {
+  @media (max-width: #{$breakpoint-laptop-l}) {
+    @content;
+  }
+}

@@ -17,4 +17,9 @@ export default [
     loadComponent: () => import('./pages/kanji/kanji.component').then((m) => m.KanjiComponent),
     title: ROUTES[RouteEnum.Kanji].title,
   },
+  {
+    path: ROUTES[RouteEnum.Words].path,
+    loadComponent: () => import('./pages/words/words.component').then((m) => m.WordsComponent),
+    title: ROUTES[RouteEnum.Words].title,
+  },
 ] satisfies Routes;

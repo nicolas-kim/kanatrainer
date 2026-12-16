@@ -1,0 +1,95 @@
+<section class="word-card">
+  <div class="word-card__quiz">
+    <dl class="word-card__stats">
+      <div class="word-card__stat">
+        <dt>{{ 'flashcard.score' | translate }}</dt>
+        <dd>{{ quiz.score() }}</dd>
+      </div>
+      <div class="word-card__stat">
+        <dt>{{ 'flashcard.streak' | translate }}</dt>
+        <dd>{{ quiz.streak() }}</dd>
+      </div>
+    </dl>
+
+    @if (quiz.current(); as word) {
+      <div class="word-card__sheet">
+        <span
+          class="word-card__word kana-font--{{ settings.font() }}"
+          [style.--word-length]="word.kana.length"
+          lang="ja"
+          >{{ word.kana }}</span
+        >
+      </div>
+
+      <div class="word-card__answer">
+        <input
+          #answerInput
+          pInputText
+          class="word-card__input"
+          type="text"
+          autocomplete="off"
+          autocapitalize="off"
+          spellcheck="false"
+          [attr.aria-label]="'flashcard.inputLabel' | translate"
+          [placeholder]="'flashcard.inputPlaceholder' | translate"
+          (input)="onInput(answerInput, $event)"
+          (compositionend)="onInput(answerInput, $event)"
+          (keydown.enter)="onEnter(answerInput, $event)"
+        />
+        <p-button
+          styleClass="word-card__skip"
+          severity="secondary"
+          variant="outlined"
+          size="large"
+          [label]="'flashcard.skip' | translate"
+          (onClick)="onSkip()"
+        />
+      </div>
+    } @else {
+      <div class="word-card__sheet"></div>
+      <p class="word-card__empty">{{ 'words.emptyState' | translate }}</p>
+    }
+
+    <div class="word-card__meaning-slot" aria-live="polite">
+      @if (shownLast(); as last) {
+        <div
+          class="word-card__meaning"
+          [class.word-card__meaning--correct]="last.correct"
+          [class.word-card__meaning--missed]="!last.correct"
+        >
+          <p-button
+            styleClass="word-card__meaning-close"
+            icon="pi pi-times"
+            variant="text"
+            severity="secondary"
+            size="small"
+            [rounded]="true"
+            [ariaLabel]="'words.closeMeaning' | translate"
+            (onClick)="onCloseMeaning()"
+          />
+          <span class="word-card__meaning-status">
+            <i
+              class="pi"
+              [class.pi-check]="last.correct"
+              [class.pi-times]="!last.correct"
+              aria-hidden="true"
+            ></i>
+            <span class="word-card__meaning-status-text">{{
+              (last.correct ? 'words.correct' : 'words.missed') | translate
+            }}</span>
+          </span>
+          <span class="word-card__meaning-label">{{ 'words.lastLabel' | translate }}</span>
+          <span class="word-card__meaning-kana kana-font--{{ settings.font() }}" lang="ja">{{
+            last.word.kana
+          }}</span>
+          <span class="word-card__meaning-reading">{{ last.word.romaji[0] }}</span>
+          <span class="word-card__meaning-label">{{ 'words.meaningLabel' | translate }}</span>
+          <span class="word-card__meaning-text">{{ last.word.meaning }}</span>
+          @if (last.word.kanji; as kanji) {
+            <span class="word-card__meaning-kanji kanji-fallback" lang="ja">{{ kanji }}</span>
+          }
+        </div>
+      }
+    </div>
+  </div>
+</section>

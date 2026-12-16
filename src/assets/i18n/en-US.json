@@ -3,6 +3,33 @@
   "trainer": {
     "title": "Trainer"
   },
+  "words": {
+    "title": "Words",
+    "emptyState": "Pick at least one level to start practicing.",
+    "correct": "Correct",
+    "missed": "Missed",
+    "lastLabel": "Last word",
+    "meaningLabel": "Meaning",
+    "closeMeaning": "Hide last word",
+    "levels": {
+      "title": "Levels to practice",
+      "level": "Level {{level}}",
+      "count": "{{count}} words",
+      "tileLabel": "{{script}} level {{level}}, {{count}} words",
+      "allLabel": "Select all {{script}} levels",
+      "noneLabel": "Clear all {{script}} levels"
+    },
+    "stats": {
+      "title": "Word stats",
+      "weakest": "Weakest words",
+      "empty": "Answer a few words to see your stats."
+    }
+  },
+  "nav": {
+    "label": "Practice mode",
+    "kana": "Kana",
+    "words": "Words"
+  },
   "kanji": {
     "title": "Kanji",
     "comingSoon": "Kanji practice is coming soon."
@@ -74,7 +101,8 @@
     "hintOn": "Hint shown",
     "hintOff": "Hint hidden",
     "resetStats": "Reset stats",
-    "confirmPrompt": "Reset all stats? This can’t be undone.",
+    "confirmPromptKana": "Reset all kana stats? This can’t be undone.",
+    "confirmPromptWords": "Reset all word stats? This can’t be undone.",
     "confirm": "Reset",
     "cancel": "Cancel"
   },
