@@ -1,7 +1,9 @@
 import { HttpClient, provideHttpClient, withFetch } from '@angular/common/http';
 import {
   ApplicationConfig,
+  inject,
   LOCALE_ID,
+  provideAppInitializer,
   provideBrowserGlobalErrorListeners,
   provideZoneChangeDetection,
 } from '@angular/core';
@@ -11,6 +13,7 @@ import { TranslateHttpLoader } from '@ngx-translate/http-loader';
 import { provideScrollbarOptions } from 'ngx-scrollbar';
 import { providePrimeNG } from 'primeng/config';
 import { PRIMENG_PRESET } from './@core/constants/primeng-preset.constant';
+import { FaviconThemeService } from './@core/services/favicon-theme.service';
 import { CustomTitleStrategy } from './@core/strategies/custom-title.strategy';
 import { routes } from './app.routes';
 
@@ -25,6 +28,7 @@ export const appConfig: ApplicationConfig = {
     }),
     provideRouter(routes),
     { provide: TitleStrategy, useClass: CustomTitleStrategy },
+    provideAppInitializer(() => inject(FaviconThemeService).start()),
     providePrimeNG({
       theme: {
         preset: PRIMENG_PRESET,
