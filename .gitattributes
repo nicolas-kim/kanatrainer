@@ -1,0 +1,7 @@
+# Always check out text files with LF line endings (Prettier's endOfLine: 'lf'),
+# whatever the local core.autocrlf setting is.
+* text=auto eol=lf
+
+*.png binary
+*.ico binary
+*.woff2 binary

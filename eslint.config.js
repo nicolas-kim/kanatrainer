@@ -5,6 +5,26 @@ import eslintPluginPrettierRecommended from 'eslint-plugin-prettier/recommended'
 import unusedImports from 'eslint-plugin-unused-imports';
 import tseslint from 'typescript-eslint';
 
+/**
+ * Parser that produces an empty program, so ESLint can run prettier/prettier on
+ * non-JS files (css, scss) instead of failing to parse them as JavaScript.
+ */
+const plainTextParser = {
+  meta: { name: 'plain-text' },
+  parseForESLint: (code) => ({
+    ast: {
+      type: 'Program',
+      sourceType: 'module',
+      body: [],
+      comments: [],
+      tokens: [],
+      range: [0, code.length],
+      loc: { start: { line: 1, column: 0 }, end: { line: 1, column: 0 } },
+    },
+    visitorKeys: { Program: [] },
+  }),
+};
+
 export default tseslint.config(
   {
     files: ['**/*.ts'],
@@ -57,13 +77,19 @@ export default tseslint.config(
     },
   },
   {
-    files: ['**/*.{ts,js,html,css,scss,md}'],
+    files: ['**/*.{ts,js,html,css,scss}'],
     plugins: {
       prettier: eslintPluginPrettier,
     },
     extends: [eslintPluginPrettierRecommended],
     rules: {
       'prettier/prettier': ['error'],
+    },
+  },
+  {
+    files: ['**/*.{css,scss}'],
+    languageOptions: {
+      parser: plainTextParser,
     },
   },
 );
