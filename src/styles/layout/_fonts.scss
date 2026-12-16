@@ -3,7 +3,7 @@
 @font-face {
   font-style: normal;
   font-weight: 400 700;
-  src: url('/assets/fonts/noto-sans-jp-kana.woff2') format('woff2');
+  src: url('assets/fonts/noto-sans-jp-kana.woff2') format('woff2');
   font-family: 'Noto Sans JP';
   font-display: swap;
 }
@@ -11,7 +11,7 @@
 @font-face {
   font-style: normal;
   font-weight: 500;
-  src: url('/assets/fonts/noto-serif-jp-kana.woff2') format('woff2');
+  src: url('assets/fonts/noto-serif-jp-kana.woff2') format('woff2');
   font-family: 'Noto Serif JP';
   font-display: swap;
 }
@@ -19,7 +19,7 @@
 @font-face {
   font-style: normal;
   font-weight: 400;
-  src: url('/assets/fonts/klee-one-kana.woff2') format('woff2');
+  src: url('assets/fonts/klee-one-kana.woff2') format('woff2');
   font-family: 'Klee One';
   font-display: swap;
 }
@@ -27,7 +27,7 @@
 @font-face {
   font-style: normal;
   font-weight: 400;
-  src: url('/assets/fonts/shippori-antique-kana.woff2') format('woff2');
+  src: url('assets/fonts/shippori-antique-kana.woff2') format('woff2');
   font-family: 'Shippori Antique';
   font-display: swap;
 }
@@ -55,5 +55,7 @@
 
 // Kanji need a CJK-capable face: 'Noto Sans JP' is bound to the kana-only subset, so it is not listed.
 .kanji-fallback {
-  font-family: 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'Yu Gothic', YuGothic, Meiryo, 'Noto Sans CJK JP', sans-serif;
+  font-family:
+    'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'Yu Gothic', YuGothic, Meiryo, 'Noto Sans CJK JP',
+    sans-serif;
 }

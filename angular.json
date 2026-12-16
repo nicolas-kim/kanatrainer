@@ -51,6 +51,7 @@
             "polyfills": ["zone.js"],
             "tsConfig": "tsconfig.app.json",
             "inlineStyleLanguage": "scss",
+            "externalDependencies": ["assets/fonts/*"],
             "stylePreprocessorOptions": {
               "includePaths": ["src/styles"]
             },

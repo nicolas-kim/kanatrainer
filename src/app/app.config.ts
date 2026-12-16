@@ -15,7 +15,7 @@ import { CustomTitleStrategy } from './@core/strategies/custom-title.strategy';
 import { routes } from './app.routes';
 
 const httpLoaderFactory: (http: HttpClient) => TranslateHttpLoader = (http: HttpClient) =>
-  new TranslateHttpLoader(http);
+  new TranslateHttpLoader(http, './assets/i18n/');
 
 export const appConfig: ApplicationConfig = {
   providers: [
