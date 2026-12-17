@@ -38,6 +38,9 @@
             <ng-container *ngTemplateOutlet="sentenceParts; context: { $implicit: run.parts }" />
           }
         }
+        @if (q.kind !== 'alone') {
+          <kat-listen-button [text]="spokenSentence()" label="speech.listenSentence" />
+        }
       </p>
       <!-- Plain text sits in a span (whitespace-only nodes between elements are dropped); wbr marks
            where the line may wrap. -->
@@ -67,6 +70,7 @@
         <span class="kanji-meaning__label">{{ 'kanji.wordLabel' | translate }}</span>
         <span class="kanji-fallback" lang="ja">{{ q.word }}</span>
         <span class="kana-font--{{ settings.font() }}" lang="ja">{{ q.wordReading }}</span>
+        <kat-listen-button [text]="q.wordReading" label="speech.listenWord" />
         <span>{{ q.gloss.join(', ') }}</span>
       </p>
 

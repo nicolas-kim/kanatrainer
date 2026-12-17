@@ -1,0 +1,11 @@
+@if (speech.available()) {
+  <p-button
+    styleClass="listen-button"
+    icon="pi pi-volume-up"
+    variant="text"
+    size="small"
+    [rounded]="true"
+    [ariaLabel]="label() | translate"
+    (onClick)="speech.speak(text())"
+  />
+}

@@ -4,6 +4,7 @@ import { provideTranslateService, TranslateService } from '@ngx-translate/core';
 import { KanjiEntryData } from 'app/kana/models/kanji-data.model';
 import { KanjiQuestion } from 'app/kana/models/kanji-question.model';
 import { KanjiDataService } from 'app/kana/services/kanji-data.service';
+import { SpeechService } from 'app/@core/services/speech.service';
 import { SettingsService } from 'app/kana/services/settings.service';
 import { KanaFont } from 'app/kana/enums/kana-font.enum';
 import { signal } from '@angular/core';
@@ -58,6 +59,7 @@ const ENTRIES: Record<string, KanjiEntryData> = {
 };
 
 describe('KanjiMeaningComponent', () => {
+  const speech = { available: signal(false), speak: jest.fn() };
   let fixture: ComponentFixture<KanjiMeaningComponent>;
 
   const el = (): HTMLElement => fixture.nativeElement as HTMLElement;
@@ -67,12 +69,15 @@ describe('KanjiMeaningComponent', () => {
   };
 
   beforeEach(() => {
+    speech.available.set(false);
+    speech.speak.mockReset();
     TestBed.configureTestingModule({
       imports: [KanjiMeaningComponent],
       providers: [
         provideTranslateService(),
         { provide: KanjiDataService, useValue: { entry: (g: string) => ENTRIES[g] } },
         { provide: SettingsService, useValue: { font: signal(KanaFont.NotoSerif) } },
+        { provide: SpeechService, useValue: speech },
       ],
     });
     const translate = TestBed.inject(TranslateService);
@@ -116,6 +121,15 @@ describe('KanjiMeaningComponent', () => {
       expect(rubies.map((r) => r.querySelector('rt')?.textContent)).toEqual(['きょう', 'あめ']);
       expect(rubies.map((r) => r.firstChild?.textContent)).toEqual(['今日', '雨']);
       expect(sentence().querySelector('rt')?.classList).toContain('kana-font--noto-serif');
+    });
+
+    it('reads the sentence aloud with its furigana', () => {
+      speech.available.set(true);
+      show(FURIGANA);
+
+      el().querySelector<HTMLButtonElement>('kat-listen-button button')?.click();
+
+      expect(speech.speak).toHaveBeenCalledWith('きょうはあめです。');
     });
 
     it('keeps the sentence text intact around the readings', () => {
@@ -204,6 +218,20 @@ describe('KanjiMeaningComponent', () => {
     expect(blocks[1].textContent).toContain('ニチ');
     expect(blocks[1].textContent).toContain('ひ、か');
     expect(blocks[1].textContent).toContain('4 strokes');
+  });
+
+  it('offers to listen to the sentence, read with its furigana, and to the word', () => {
+    speech.available.set(true);
+    show(SENTENCE);
+
+    const buttons = el().querySelectorAll<HTMLButtonElement>('kat-listen-button button');
+    expect(buttons.length).toBe(2);
+    buttons[0].click();
+    buttons[1].click();
+
+    // Without furigana data only the target has a reading; the rest is read as written.
+    expect(speech.speak).toHaveBeenNthCalledWith(1, 'きょうは雨です。');
+    expect(speech.speak).toHaveBeenNthCalledWith(2, 'きょう');
   });
 
   it('folds the kanji details behind a toggle, unfolded on click', () => {

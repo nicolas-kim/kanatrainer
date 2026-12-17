@@ -31,6 +31,7 @@
       w.kana
     }}</span>
     <span class="kana-word-meaning__reading">{{ w.romaji[0] }}</span>
+    <kat-listen-button [text]="w.kana" label="speech.listenWord" />
   </p>
 
   <p class="kana-word-meaning__meaning">

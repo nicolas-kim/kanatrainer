@@ -61,6 +61,10 @@
     },
     "closing": "The kanji data generated from these sources is published under CC BY-SA 4.0."
   },
+  "speech": {
+    "listenWord": "Listen to the word",
+    "listenSentence": "Listen to the sentence"
+  },
   "kanji": {
     "title": "Kanji",
     "emptyState": "Pick at least one lesson to start practicing.",

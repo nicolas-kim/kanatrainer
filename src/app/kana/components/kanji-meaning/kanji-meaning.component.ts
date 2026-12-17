@@ -12,6 +12,7 @@ import { TranslatePipe } from '@ngx-translate/core';
 import { NgScrollbar } from 'ngx-scrollbar';
 import { ButtonModule } from 'primeng/button';
 
+import { ListenButtonComponent } from 'app/kana/components/listen-button/listen-button.component';
 import { KanjiEntryData } from 'app/kana/models/kanji-data.model';
 import { KanjiQuestion } from 'app/kana/models/kanji-question.model';
 import { KanjiDataService } from 'app/kana/services/kanji-data.service';
@@ -52,7 +53,7 @@ interface SentenceRun {
 
 @Component({
   selector: 'kat-kanji-meaning',
-  imports: [NgTemplateOutlet, TranslatePipe, ButtonModule, NgScrollbar],
+  imports: [NgTemplateOutlet, TranslatePipe, ButtonModule, NgScrollbar, ListenButtonComponent],
   templateUrl: './kanji-meaning.component.html',
   styleUrl: './kanji-meaning.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -113,6 +114,14 @@ export class KanjiMeaningComponent {
     plainUntil(text.length);
     return runs;
   });
+
+  /** The sentence in kana (each kanji replaced by its furigana), so speech uses the taught reading. */
+  protected readonly spokenSentence = computed(() =>
+    this.sentence()
+      .flatMap((run) => run.parts)
+      .map((part) => part.rt ?? part.text)
+      .join(''),
+  );
 
   protected readonly otherReadings = computed(() => this.result().question.readings.slice(1));
 

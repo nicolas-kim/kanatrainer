@@ -2,6 +2,7 @@ import { signal } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { provideTranslateService } from '@ngx-translate/core';
 
+import { SpeechService } from 'app/@core/services/speech.service';
 import { KanaFont } from 'app/kana/enums/kana-font.enum';
 import { KanaWord } from 'app/kana/models/kana-word.model';
 import { SettingsService } from 'app/kana/services/settings.service';
@@ -20,6 +21,7 @@ const word = (extra: Partial<KanaWord> = {}): KanaWord =>
   }) as unknown as KanaWord;
 
 describe('KanaWordMeaningComponent', () => {
+  const speech = { available: signal(false), speak: jest.fn() };
   let fixture: ComponentFixture<KanaWordMeaningComponent>;
 
   const el = (): HTMLElement => fixture.nativeElement as HTMLElement;
@@ -31,11 +33,14 @@ describe('KanaWordMeaningComponent', () => {
   }
 
   beforeEach(() => {
+    speech.available.set(false);
+    speech.speak.mockReset();
     TestBed.configureTestingModule({
       imports: [KanaWordMeaningComponent],
       providers: [
         provideTranslateService(),
         { provide: SettingsService, useValue: { font: signal(KanaFont.NotoSerif) } },
+        { provide: SpeechService, useValue: speech },
       ],
     });
     fixture = TestBed.createComponent(KanaWordMeaningComponent);
@@ -81,5 +86,14 @@ describe('KanaWordMeaningComponent', () => {
     (q('.kana-word-meaning__close') as HTMLElement).click();
 
     expect(closed).toHaveBeenCalledTimes(1);
+  });
+
+  it('offers to listen to the word', () => {
+    speech.available.set(true);
+    render(word(), true);
+
+    q('kat-listen-button button')?.click();
+
+    expect(speech.speak).toHaveBeenCalledWith('ねこ');
   });
 });

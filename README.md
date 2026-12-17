@@ -53,7 +53,7 @@ dark colour scheme, and so does the favicon.
   field never moves.
 - **Meaning card**: after each answer, the word's outcome, kana, reading, English meaning and
   kanji. On wide screens it is a closable pop-in beside the quiz. On phones it is a one-line card
-  under the word.
+  under the word. A speaker button reads the word aloud.
 - **Accepted spellings** are built from the kana data: every spelling each kana accepts, small
   tsu as a doubled consonant, `n'` or `nn` for ん before a vowel, and the long-vowel mark as a
   repeated vowel or `-`.
@@ -73,13 +73,19 @@ dark colour scheme, and so does the favicon.
   translation, the kanji details (meanings, on and kun readings, strokes, JLPT level) and the
   sentence credit. Like the Kana words page, it is a closable pop-in on wide screens, where it
   scrolls when it is taller than the screen, and a card on phones, where the kanji details fold
-  behind a **Show kanji details** toggle to keep the card short.
+  behind a **Show kanji details** toggle to keep the card short. Speaker buttons read the
+  sentence and the word aloud, from the furigana, so the reading heard is the one taught.
 - **Weighted review**: kanji you miss come up more often, per kanji, as on the other pages.
 - **Kanji stats**: accuracy per level and a list of your weakest kanji.
 - **Sources page**: `/sources`, linked from the footer of every page, credits the dictionaries,
   sentences and JLPT lists the kanji data comes from.
 
 Everything persists in `localStorage`. There is no backend and no account.
+
+The speaker buttons use the browser's own speech synthesis and only appear where it has a
+Japanese voice. Chrome on desktop brings one (an online voice); otherwise it depends on the
+system: phones and macOS usually have one, and on Windows a Japanese voice can be added in
+Settings → Time & language → Speech.
 
 ### Install and offline
 
