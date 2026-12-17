@@ -1,0 +1,1894 @@
+{
+ "version": "3.6.2",
+ "words": [
+  {
+   "id": "1366410",
+   "kanji": [
+    {
+     "common": true,
+     "text": "人",
+     "tags": []
+    }
+   ],
+   "kana": [
+    {
+     "common": true,
+     "text": "じん",
+     "tags": [],
+     "appliesToKanji": [
+      "*"
+     ]
+    }
+   ],
+   "sense": [
+    {
+     "partOfSpeech": [
+      "suf"
+     ],
+     "appliesToKanji": [
+      "*"
+     ],
+     "appliesToKana": [
+      "*"
+     ],
+     "gloss": [
+      {
+       "lang": "eng",
+       "text": "-ian (e.g. Italian)"
+      },
+      {
+       "lang": "eng",
+       "text": "-ite (e.g. Tokyoite)"
+      }
+     ]
+    },
+    {
+     "partOfSpeech": [
+      "suf"
+     ],
+     "appliesToKanji": [
+      "*"
+     ],
+     "appliesToKana": [
+      "*"
+     ],
+     "gloss": [
+      {
+       "lang": "eng",
+       "text": "-er (e.g. performer, etc.)"
+      },
+      {
+       "lang": "eng",
+       "text": "person working with ..."
+      }
+     ]
+    },
+    {
+     "partOfSpeech": [
+      "suf"
+     ],
+     "appliesToKanji": [
+      "*"
+     ],
+     "appliesToKana": [
+      "*"
+     ],
+     "gloss": [
+      {
+       "lang": "eng",
+       "text": "man"
+      },
+      {
+       "lang": "eng",
+       "text": "person"
+      },
+      {
+       "lang": "eng",
+       "text": "people"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "1366420",
+   "kanji": [
+    {
+     "common": false,
+     "text": "人",
+     "tags": []
+    }
+   ],
+   "kana": [
+    {
+     "common": false,
+     "text": "と",
+     "tags": [],
+     "appliesToKanji": [
+      "*"
+     ]
+    }
+   ],
+   "sense": [
+    {
+     "partOfSpeech": [
+      "suf"
+     ],
+     "appliesToKanji": [
+      "*"
+     ],
+     "appliesToKana": [
+      "*"
+     ],
+     "gloss": [
+      {
+       "lang": "eng",
+       "text": "person"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "1580640",
+   "kanji": [
+    {
+     "common": true,
+     "text": "人",
+     "tags": []
+    }
+   ],
+   "kana": [
+    {
+     "common": true,
+     "text": "ひと",
+     "tags": [],
+     "appliesToKanji": [
+      "*"
+     ]
+    },
+    {
+     "common": false,
+     "text": "ヒト",
+     "tags": [],
+     "appliesToKanji": []
+    }
+   ],
+   "sense": [
+    {
+     "partOfSpeech": [
+      "n"
+     ],
+     "appliesToKanji": [
+      "*"
+     ],
+     "appliesToKana": [
+      "*"
+     ],
+     "gloss": [
+      {
+       "lang": "eng",
+       "text": "person"
+      },
+      {
+       "lang": "eng",
+       "text": "someone"
+      },
+      {
+       "lang": "eng",
+       "text": "somebody"
+      }
+     ]
+    },
+    {
+     "partOfSpeech": [
+      "n"
+     ],
+     "appliesToKanji": [
+      "*"
+     ],
+     "appliesToKana": [
+      "*"
+     ],
+     "gloss": [
+      {
+       "lang": "eng",
+       "text": "human beings"
+      },
+      {
+       "lang": "eng",
+       "text": "mankind"
+      },
+      {
+       "lang": "eng",
+       "text": "man"
+      },
+      {
+       "lang": "eng",
+       "text": "people"
+      },
+      {
+       "lang": "eng",
+       "text": "humans"
+      }
+     ]
+    },
+    {
+     "partOfSpeech": [
+      "n"
+     ],
+     "appliesToKanji": [
+      "*"
+     ],
+     "appliesToKana": [
+      "*"
+     ],
+     "gloss": [
+      {
+       "lang": "eng",
+       "text": "human (Homo sapiens)"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "2149890",
+   "kanji": [
+    {
+     "common": true,
+     "text": "人",
+     "tags": []
+    }
+   ],
+   "kana": [
+    {
+     "common": true,
+     "text": "にん",
+     "tags": [],
+     "appliesToKanji": [
+      "*"
+     ]
+    }
+   ],
+   "sense": [
+    {
+     "partOfSpeech": [
+      "ctr"
+     ],
+     "appliesToKanji": [
+      "*"
+     ],
+     "appliesToKana": [
+      "*"
+     ],
+     "gloss": [
+      {
+       "lang": "eng",
+       "text": "counter for people"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "1302680",
+   "kanji": [
+    {
+     "common": true,
+     "text": "山",
+     "tags": []
+    }
+   ],
+   "kana": [
+    {
+     "common": true,
+     "text": "やま",
+     "tags": [],
+     "appliesToKanji": [
+      "*"
+     ]
+    },
+    {
+     "common": false,
+     "text": "ヤマ",
+     "tags": [
+      "sk"
+     ],
+     "appliesToKanji": [
+      "*"
+     ]
+    }
+   ],
+   "sense": [
+    {
+     "partOfSpeech": [
+      "n",
+      "ctr"
+     ],
+     "appliesToKanji": [
+      "*"
+     ],
+     "appliesToKana": [
+      "*"
+     ],
+     "gloss": [
+      {
+       "lang": "eng",
+       "text": "mountain"
+      },
+      {
+       "lang": "eng",
+       "text": "hill"
+      }
+     ]
+    },
+    {
+     "partOfSpeech": [
+      "n",
+      "ctr"
+     ],
+     "appliesToKanji": [
+      "*"
+     ],
+     "appliesToKana": [
+      "*"
+     ],
+     "gloss": [
+      {
+       "lang": "eng",
+       "text": "mine"
+      }
+     ]
+    },
+    {
+     "partOfSpeech": [
+      "n",
+      "ctr"
+     ],
+     "appliesToKanji": [
+      "*"
+     ],
+     "appliesToKana": [
+      "*"
+     ],
+     "gloss": [
+      {
+       "lang": "eng",
+       "text": "(mountain) forest"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "2085690",
+   "kanji": [
+    {
+     "common": false,
+     "text": "山",
+     "tags": []
+    }
+   ],
+   "kana": [
+    {
+     "common": false,
+     "text": "さん",
+     "tags": [],
+     "appliesToKanji": [
+      "*"
+     ]
+    },
+    {
+     "common": false,
+     "text": "ざん",
+     "tags": [],
+     "appliesToKanji": [
+      "*"
+     ]
+    }
+   ],
+   "sense": [
+    {
+     "partOfSpeech": [
+      "suf"
+     ],
+     "appliesToKanji": [
+      "*"
+     ],
+     "appliesToKana": [
+      "*"
+     ],
+     "gloss": [
+      {
+       "lang": "eng",
+       "text": "Mt."
+      },
+      {
+       "lang": "eng",
+       "text": "Mount"
+      }
+     ]
+    },
+    {
+     "partOfSpeech": [
+      "suf"
+     ],
+     "appliesToKanji": [
+      "*"
+     ],
+     "appliesToKana": [
+      "*"
+     ],
+     "gloss": [
+      {
+       "lang": "eng",
+       "text": "temple"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "1463770",
+   "kanji": [
+    {
+     "common": true,
+     "text": "日",
+     "tags": []
+    }
+   ],
+   "kana": [
+    {
+     "common": true,
+     "text": "ひ",
+     "tags": [],
+     "appliesToKanji": [
+      "*"
+     ]
+    }
+   ],
+   "sense": [
+    {
+     "partOfSpeech": [
+      "n"
+     ],
+     "appliesToKanji": [
+      "*"
+     ],
+     "appliesToKana": [
+      "*"
+     ],
+     "gloss": [
+      {
+       "lang": "eng",
+       "text": "day"
+      },
+      {
+       "lang": "eng",
+       "text": "days"
+      }
+     ]
+    },
+    {
+     "partOfSpeech": [
+      "n"
+     ],
+     "appliesToKanji": [
+      "*"
+     ],
+     "appliesToKana": [
+      "*"
+     ],
+     "gloss": [
+      {
+       "lang": "eng",
+       "text": "sun"
+      },
+      {
+       "lang": "eng",
+       "text": "sunshine"
+      },
+      {
+       "lang": "eng",
+       "text": "sunlight"
+      }
+     ]
+    },
+    {
+     "partOfSpeech": [
+      "n"
+     ],
+     "appliesToKanji": [
+      "*"
+     ],
+     "appliesToKana": [
+      "*"
+     ],
+     "gloss": [
+      {
+       "lang": "eng",
+       "text": "(the) day"
+      },
+      {
+       "lang": "eng",
+       "text": "daytime"
+      },
+      {
+       "lang": "eng",
+       "text": "daylight"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "2083100",
+   "kanji": [
+    {
+     "common": true,
+     "text": "日",
+     "tags": []
+    }
+   ],
+   "kana": [
+    {
+     "common": true,
+     "text": "にち",
+     "tags": [],
+     "appliesToKanji": [
+      "*"
+     ]
+    }
+   ],
+   "sense": [
+    {
+     "partOfSpeech": [
+      "n"
+     ],
+     "appliesToKanji": [
+      "*"
+     ],
+     "appliesToKana": [
+      "*"
+     ],
+     "gloss": [
+      {
+       "lang": "eng",
+       "text": "Sunday"
+      }
+     ]
+    },
+    {
+     "partOfSpeech": [
+      "suf"
+     ],
+     "appliesToKanji": [
+      "*"
+     ],
+     "appliesToKana": [
+      "*"
+     ],
+     "gloss": [
+      {
+       "lang": "eng",
+       "text": "nth day (of the month)"
+      }
+     ]
+    },
+    {
+     "partOfSpeech": [
+      "ctr"
+     ],
+     "appliesToKanji": [
+      "*"
+     ],
+     "appliesToKana": [
+      "*"
+     ],
+     "gloss": [
+      {
+       "lang": "eng",
+       "text": "counter for days"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "2083110",
+   "kanji": [
+    {
+     "common": false,
+     "text": "日",
+     "tags": []
+    }
+   ],
+   "kana": [
+    {
+     "common": false,
+     "text": "か",
+     "tags": [],
+     "appliesToKanji": [
+      "*"
+     ]
+    }
+   ],
+   "sense": [
+    {
+     "partOfSpeech": [
+      "n-suf"
+     ],
+     "appliesToKanji": [
+      "*"
+     ],
+     "appliesToKana": [
+      "*"
+     ],
+     "gloss": [
+      {
+       "lang": "eng",
+       "text": "day of month"
+      }
+     ]
+    },
+    {
+     "partOfSpeech": [
+      "ctr"
+     ],
+     "appliesToKanji": [
+      "*"
+     ],
+     "appliesToKana": [
+      "*"
+     ],
+     "gloss": [
+      {
+       "lang": "eng",
+       "text": "counter for days"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "1288850",
+   "kanji": [
+    {
+     "common": true,
+     "text": "今",
+     "tags": []
+    }
+   ],
+   "kana": [
+    {
+     "common": true,
+     "text": "いま",
+     "tags": [],
+     "appliesToKanji": [
+      "*"
+     ]
+    }
+   ],
+   "sense": [
+    {
+     "partOfSpeech": [
+      "n",
+      "adj-no",
+      "adv"
+     ],
+     "appliesToKanji": [
+      "*"
+     ],
+     "appliesToKana": [
+      "*"
+     ],
+     "gloss": [
+      {
+       "lang": "eng",
+       "text": "now"
+      },
+      {
+       "lang": "eng",
+       "text": "the present time"
+      },
+      {
+       "lang": "eng",
+       "text": "just now"
+      },
+      {
+       "lang": "eng",
+       "text": "soon"
+      },
+      {
+       "lang": "eng",
+       "text": "immediately"
+      }
+     ]
+    },
+    {
+     "partOfSpeech": [
+      "adv"
+     ],
+     "appliesToKanji": [
+      "*"
+     ],
+     "appliesToKana": [
+      "*"
+     ],
+     "gloss": [
+      {
+       "lang": "eng",
+       "text": "another"
+      },
+      {
+       "lang": "eng",
+       "text": "more"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "1288860",
+   "kanji": [
+    {
+     "common": false,
+     "text": "今",
+     "tags": []
+    }
+   ],
+   "kana": [
+    {
+     "common": false,
+     "text": "こん",
+     "tags": [],
+     "appliesToKanji": [
+      "*"
+     ]
+    }
+   ],
+   "sense": [
+    {
+     "partOfSpeech": [
+      "pref"
+     ],
+     "appliesToKanji": [
+      "*"
+     ],
+     "appliesToKana": [
+      "*"
+     ],
+     "gloss": [
+      {
+       "lang": "eng",
+       "text": "the current ..."
+      },
+      {
+       "lang": "eng",
+       "text": "this"
+      }
+     ]
+    },
+    {
+     "partOfSpeech": [
+      "pref"
+     ],
+     "appliesToKanji": [
+      "*"
+     ],
+     "appliesToKana": [
+      "*"
+     ],
+     "gloss": [
+      {
+       "lang": "eng",
+       "text": "today's ..."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "1579110",
+   "kanji": [
+    {
+     "common": true,
+     "text": "今日",
+     "tags": []
+    }
+   ],
+   "kana": [
+    {
+     "common": true,
+     "text": "きょう",
+     "tags": [
+      "gikun"
+     ],
+     "appliesToKanji": [
+      "*"
+     ]
+    },
+    {
+     "common": true,
+     "text": "こんにち",
+     "tags": [],
+     "appliesToKanji": [
+      "*"
+     ]
+    },
+    {
+     "common": false,
+     "text": "こんち",
+     "tags": [],
+     "appliesToKanji": [
+      "*"
+     ]
+    },
+    {
+     "common": false,
+     "text": "こんじつ",
+     "tags": [],
+     "appliesToKanji": [
+      "*"
+     ]
+    }
+   ],
+   "sense": [
+    {
+     "partOfSpeech": [
+      "n",
+      "adv"
+     ],
+     "appliesToKanji": [
+      "*"
+     ],
+     "appliesToKana": [
+      "*"
+     ],
+     "gloss": [
+      {
+       "lang": "eng",
+       "text": "today"
+      },
+      {
+       "lang": "eng",
+       "text": "this day"
+      }
+     ]
+    },
+    {
+     "partOfSpeech": [
+      "n",
+      "adv"
+     ],
+     "appliesToKanji": [
+      "*"
+     ],
+     "appliesToKana": [
+      "こんにち"
+     ],
+     "gloss": [
+      {
+       "lang": "eng",
+       "text": "these days"
+      },
+      {
+       "lang": "eng",
+       "text": "recently"
+      },
+      {
+       "lang": "eng",
+       "text": "nowadays"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "1955900",
+   "kanji": [
+    {
+     "common": true,
+     "text": "学",
+     "tags": []
+    }
+   ],
+   "kana": [
+    {
+     "common": true,
+     "text": "がく",
+     "tags": [],
+     "appliesToKanji": [
+      "*"
+     ]
+    }
+   ],
+   "sense": [
+    {
+     "partOfSpeech": [
+      "n"
+     ],
+     "appliesToKanji": [
+      "*"
+     ],
+     "appliesToKana": [
+      "*"
+     ],
+     "gloss": [
+      {
+       "lang": "eng",
+       "text": "learning"
+      },
+      {
+       "lang": "eng",
+       "text": "scholarship"
+      },
+      {
+       "lang": "eng",
+       "text": "study"
+      },
+      {
+       "lang": "eng",
+       "text": "erudition"
+      },
+      {
+       "lang": "eng",
+       "text": "knowledge"
+      }
+     ]
+    },
+    {
+     "partOfSpeech": [
+      "n-suf"
+     ],
+     "appliesToKanji": [
+      "*"
+     ],
+     "appliesToKana": [
+      "*"
+     ],
+     "gloss": [
+      {
+       "lang": "eng",
+       "text": "study of ..."
+      },
+      {
+       "lang": "eng",
+       "text": "-ology"
+      },
+      {
+       "lang": "eng",
+       "text": "-ics"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "1206900",
+   "kanji": [
+    {
+     "common": true,
+     "text": "学生",
+     "tags": []
+    },
+    {
+     "common": false,
+     "text": "學生",
+     "tags": [
+      "sK"
+     ]
+    }
+   ],
+   "kana": [
+    {
+     "common": true,
+     "text": "がくせい",
+     "tags": [],
+     "appliesToKanji": [
+      "*"
+     ]
+    }
+   ],
+   "sense": [
+    {
+     "partOfSpeech": [
+      "n"
+     ],
+     "appliesToKanji": [
+      "*"
+     ],
+     "appliesToKana": [
+      "*"
+     ],
+     "gloss": [
+      {
+       "lang": "eng",
+       "text": "student (esp. a university student)"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "2586260",
+   "kanji": [
+    {
+     "common": false,
+     "text": "学生",
+     "tags": []
+    }
+   ],
+   "kana": [
+    {
+     "common": false,
+     "text": "がくしょう",
+     "tags": [],
+     "appliesToKanji": [
+      "*"
+     ]
+    },
+    {
+     "common": false,
+     "text": "がくそう",
+     "tags": [],
+     "appliesToKanji": [
+      "*"
+     ]
+    }
+   ],
+   "sense": [
+    {
+     "partOfSpeech": [
+      "n"
+     ],
+     "appliesToKanji": [
+      "*"
+     ],
+     "appliesToKana": [
+      "*"
+     ],
+     "gloss": [
+      {
+       "lang": "eng",
+       "text": "Heian-period student of government administration"
+      }
+     ]
+    },
+    {
+     "partOfSpeech": [
+      "n"
+     ],
+     "appliesToKanji": [
+      "*"
+     ],
+     "appliesToKana": [
+      "*"
+     ],
+     "gloss": [
+      {
+       "lang": "eng",
+       "text": "Buddhist scholar"
+      },
+      {
+       "lang": "eng",
+       "text": "researcher at a Buddhist temple"
+      },
+      {
+       "lang": "eng",
+       "text": "person studying Buddhism"
+      }
+     ]
+    },
+    {
+     "partOfSpeech": [
+      "n"
+     ],
+     "appliesToKanji": [
+      "*"
+     ],
+     "appliesToKana": [
+      "*"
+     ],
+     "gloss": [
+      {
+       "lang": "eng",
+       "text": "learning"
+      },
+      {
+       "lang": "eng",
+       "text": "scholarship"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "1206530",
+   "kanji": [
+    {
+     "common": true,
+     "text": "学ぶ",
+     "tags": []
+    },
+    {
+     "common": false,
+     "text": "學ぶ",
+     "tags": [
+      "sK"
+     ]
+    }
+   ],
+   "kana": [
+    {
+     "common": true,
+     "text": "まなぶ",
+     "tags": [],
+     "appliesToKanji": [
+      "*"
+     ]
+    }
+   ],
+   "sense": [
+    {
+     "partOfSpeech": [
+      "v5b",
+      "vt"
+     ],
+     "appliesToKanji": [
+      "*"
+     ],
+     "appliesToKana": [
+      "*"
+     ],
+     "gloss": [
+      {
+       "lang": "eng",
+       "text": "to learn"
+      },
+      {
+       "lang": "eng",
+       "text": "to study"
+      },
+      {
+       "lang": "eng",
+       "text": "to take lessons in"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "2088240",
+   "kanji": [
+    {
+     "common": false,
+     "text": "生",
+     "tags": []
+    }
+   ],
+   "kana": [
+    {
+     "common": false,
+     "text": "せい",
+     "tags": [],
+     "appliesToKanji": [
+      "*"
+     ]
+    },
+    {
+     "common": false,
+     "text": "しょう",
+     "tags": [],
+     "appliesToKanji": [
+      "*"
+     ]
+    }
+   ],
+   "sense": [
+    {
+     "partOfSpeech": [
+      "n"
+     ],
+     "appliesToKanji": [
+      "*"
+     ],
+     "appliesToKana": [
+      "*"
+     ],
+     "gloss": [
+      {
+       "lang": "eng",
+       "text": "life"
+      },
+      {
+       "lang": "eng",
+       "text": "living"
+      }
+     ]
+    },
+    {
+     "partOfSpeech": [
+      "n",
+      "n-suf"
+     ],
+     "appliesToKanji": [
+      "*"
+     ],
+     "appliesToKana": [
+      "せい"
+     ],
+     "gloss": [
+      {
+       "lang": "eng",
+       "text": "I"
+      },
+      {
+       "lang": "eng",
+       "text": "me"
+      },
+      {
+       "lang": "eng",
+       "text": "myself"
+      }
+     ]
+    },
+    {
+     "partOfSpeech": [
+      "n-suf"
+     ],
+     "appliesToKanji": [
+      "*"
+     ],
+     "appliesToKana": [
+      "せい"
+     ],
+     "gloss": [
+      {
+       "lang": "eng",
+       "text": "student"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "1378450",
+   "kanji": [
+    {
+     "common": true,
+     "text": "生",
+     "tags": []
+    }
+   ],
+   "kana": [
+    {
+     "common": true,
+     "text": "なま",
+     "tags": [],
+     "appliesToKanji": [
+      "*"
+     ]
+    }
+   ],
+   "sense": [
+    {
+     "partOfSpeech": [
+      "adj-no",
+      "n"
+     ],
+     "appliesToKanji": [
+      "*"
+     ],
+     "appliesToKana": [
+      "*"
+     ],
+     "gloss": [
+      {
+       "lang": "eng",
+       "text": "raw"
+      },
+      {
+       "lang": "eng",
+       "text": "uncooked"
+      },
+      {
+       "lang": "eng",
+       "text": "fresh"
+      }
+     ]
+    },
+    {
+     "partOfSpeech": [
+      "adj-no",
+      "n"
+     ],
+     "appliesToKanji": [
+      "*"
+     ],
+     "appliesToKana": [
+      "*"
+     ],
+     "gloss": [
+      {
+       "lang": "eng",
+       "text": "natural"
+      },
+      {
+       "lang": "eng",
+       "text": "as it is"
+      },
+      {
+       "lang": "eng",
+       "text": "unedited"
+      },
+      {
+       "lang": "eng",
+       "text": "unprocessed"
+      }
+     ]
+    },
+    {
+     "partOfSpeech": [
+      "adj-no",
+      "n"
+     ],
+     "appliesToKanji": [
+      "*"
+     ],
+     "appliesToKana": [
+      "*"
+     ],
+     "gloss": [
+      {
+       "lang": "eng",
+       "text": "unprotected (sex)"
+      },
+      {
+       "lang": "eng",
+       "text": "raw"
+      },
+      {
+       "lang": "eng",
+       "text": "bareback"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "1956480",
+   "kanji": [
+    {
+     "common": true,
+     "text": "食",
+     "tags": []
+    }
+   ],
+   "kana": [
+    {
+     "common": true,
+     "text": "しょく",
+     "tags": [],
+     "appliesToKanji": [
+      "*"
+     ]
+    },
+    {
+     "common": false,
+     "text": "じき",
+     "tags": [
+      "ok"
+     ],
+     "appliesToKanji": [
+      "*"
+     ]
+    },
+    {
+     "common": false,
+     "text": "し",
+     "tags": [
+      "ok"
+     ],
+     "appliesToKanji": [
+      "*"
+     ]
+    }
+   ],
+   "sense": [
+    {
+     "partOfSpeech": [
+      "n"
+     ],
+     "appliesToKanji": [
+      "*"
+     ],
+     "appliesToKana": [
+      "*"
+     ],
+     "gloss": [
+      {
+       "lang": "eng",
+       "text": "food"
+      },
+      {
+       "lang": "eng",
+       "text": "foodstuff"
+      }
+     ]
+    },
+    {
+     "partOfSpeech": [
+      "n"
+     ],
+     "appliesToKanji": [
+      "*"
+     ],
+     "appliesToKana": [
+      "しょく"
+     ],
+     "gloss": [
+      {
+       "lang": "eng",
+       "text": "eating"
+      },
+      {
+       "lang": "eng",
+       "text": "appetite"
+      }
+     ]
+    },
+    {
+     "partOfSpeech": [
+      "n",
+      "ctr"
+     ],
+     "appliesToKanji": [
+      "*"
+     ],
+     "appliesToKana": [
+      "しょく"
+     ],
+     "gloss": [
+      {
+       "lang": "eng",
+       "text": "meal"
+      },
+      {
+       "lang": "eng",
+       "text": "portion"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "1358280",
+   "kanji": [
+    {
+     "common": true,
+     "text": "食べる",
+     "tags": []
+    },
+    {
+     "common": false,
+     "text": "喰べる",
+     "tags": [
+      "sK"
+     ]
+    }
+   ],
+   "kana": [
+    {
+     "common": true,
+     "text": "たべる",
+     "tags": [],
+     "appliesToKanji": [
+      "*"
+     ]
+    }
+   ],
+   "sense": [
+    {
+     "partOfSpeech": [
+      "v1",
+      "vt"
+     ],
+     "appliesToKanji": [
+      "*"
+     ],
+     "appliesToKana": [
+      "*"
+     ],
+     "gloss": [
+      {
+       "lang": "eng",
+       "text": "to eat"
+      }
+     ]
+    },
+    {
+     "partOfSpeech": [
+      "v1",
+      "vt"
+     ],
+     "appliesToKanji": [
+      "*"
+     ],
+     "appliesToKana": [
+      "*"
+     ],
+     "gloss": [
+      {
+       "lang": "eng",
+       "text": "to live on (e.g. a salary)"
+      },
+      {
+       "lang": "eng",
+       "text": "to live off"
+      },
+      {
+       "lang": "eng",
+       "text": "to subsist on"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "1343950",
+   "kanji": [
+    {
+     "common": true,
+     "text": "書く",
+     "tags": []
+    }
+   ],
+   "kana": [
+    {
+     "common": true,
+     "text": "かく",
+     "tags": [],
+     "appliesToKanji": [
+      "*"
+     ]
+    }
+   ],
+   "sense": [
+    {
+     "partOfSpeech": [
+      "v5k",
+      "vt"
+     ],
+     "appliesToKanji": [
+      "*"
+     ],
+     "appliesToKana": [
+      "*"
+     ],
+     "gloss": [
+      {
+       "lang": "eng",
+       "text": "to write"
+      },
+      {
+       "lang": "eng",
+       "text": "to compose"
+      },
+      {
+       "lang": "eng",
+       "text": "to pen"
+      }
+     ]
+    },
+    {
+     "partOfSpeech": [
+      "v5k",
+      "vt"
+     ],
+     "appliesToKanji": [
+      "*"
+     ],
+     "appliesToKana": [
+      "*"
+     ],
+     "gloss": [
+      {
+       "lang": "eng",
+       "text": "to draw"
+      },
+      {
+       "lang": "eng",
+       "text": "to paint"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "2037940",
+   "kanji": [
+    {
+     "common": false,
+     "text": "書",
+     "tags": []
+    }
+   ],
+   "kana": [
+    {
+     "common": false,
+     "text": "しょ",
+     "tags": [],
+     "appliesToKanji": [
+      "*"
+     ]
+    }
+   ],
+   "sense": [
+    {
+     "partOfSpeech": [
+      "n",
+      "n-suf"
+     ],
+     "appliesToKanji": [
+      "*"
+     ],
+     "appliesToKana": [
+      "*"
+     ],
+     "gloss": [
+      {
+       "lang": "eng",
+       "text": "book"
+      },
+      {
+       "lang": "eng",
+       "text": "document"
+      }
+     ]
+    },
+    {
+     "partOfSpeech": [
+      "n"
+     ],
+     "appliesToKanji": [
+      "*"
+     ],
+     "appliesToKana": [
+      "*"
+     ],
+     "gloss": [
+      {
+       "lang": "eng",
+       "text": "calligraphy (esp. Chinese)"
+      },
+      {
+       "lang": "eng",
+       "text": "penmanship"
+      }
+     ]
+    },
+    {
+     "partOfSpeech": [
+      "n"
+     ],
+     "appliesToKanji": [
+      "*"
+     ],
+     "appliesToKana": [
+      "*"
+     ],
+     "gloss": [
+      {
+       "lang": "eng",
+       "text": "handwriting"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "1584660",
+   "kanji": [
+    {
+     "common": true,
+     "text": "明日",
+     "tags": []
+    }
+   ],
+   "kana": [
+    {
+     "common": true,
+     "text": "あした",
+     "tags": [
+      "gikun"
+     ],
+     "appliesToKanji": [
+      "*"
+     ]
+    },
+    {
+     "common": true,
+     "text": "あす",
+     "tags": [
+      "gikun"
+     ],
+     "appliesToKanji": [
+      "*"
+     ]
+    },
+    {
+     "common": true,
+     "text": "みょうにち",
+     "tags": [],
+     "appliesToKanji": [
+      "*"
+     ]
+    }
+   ],
+   "sense": [
+    {
+     "partOfSpeech": [
+      "n",
+      "adv"
+     ],
+     "appliesToKanji": [
+      "*"
+     ],
+     "appliesToKana": [
+      "*"
+     ],
+     "gloss": [
+      {
+       "lang": "eng",
+       "text": "tomorrow"
+      }
+     ]
+    },
+    {
+     "partOfSpeech": [
+      "n",
+      "adv"
+     ],
+     "appliesToKanji": [
+      "*"
+     ],
+     "appliesToKana": [
+      "あす"
+     ],
+     "gloss": [
+      {
+       "lang": "eng",
+       "text": "near future"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "1416220",
+   "kanji": [
+    {
+     "common": true,
+     "text": "達",
+     "tags": []
+    }
+   ],
+   "kana": [
+    {
+     "common": true,
+     "text": "たち",
+     "tags": [],
+     "appliesToKanji": [
+      "*"
+     ]
+    }
+   ],
+   "sense": [
+    {
+     "partOfSpeech": [
+      "suf"
+     ],
+     "appliesToKanji": [
+      "*"
+     ],
+     "appliesToKana": [
+      "*"
+     ],
+     "gloss": [
+      {
+       "lang": "eng",
+       "text": "pluralizing suffix (esp. for people and animals; formerly honorific)"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "2207630",
+   "kanji": [
+    {
+     "common": false,
+     "text": "明",
+     "tags": []
+    }
+   ],
+   "kana": [
+    {
+     "common": false,
+     "text": "めい",
+     "tags": [],
+     "appliesToKanji": [
+      "*"
+     ]
+    }
+   ],
+   "sense": [
+    {
+     "partOfSpeech": [
+      "n"
+     ],
+     "appliesToKanji": [
+      "*"
+     ],
+     "appliesToKana": [
+      "*"
+     ],
+     "gloss": [
+      {
+       "lang": "eng",
+       "text": "brightness"
+      }
+     ]
+    },
+    {
+     "partOfSpeech": [
+      "n"
+     ],
+     "appliesToKanji": [
+      "*"
+     ],
+     "appliesToKana": [
+      "*"
+     ],
+     "gloss": [
+      {
+       "lang": "eng",
+       "text": "discernment"
+      },
+      {
+       "lang": "eng",
+       "text": "insight"
+      },
+      {
+       "lang": "eng",
+       "text": "an eye (for)"
+      }
+     ]
+    },
+    {
+     "partOfSpeech": [
+      "n"
+     ],
+     "appliesToKanji": [
+      "*"
+     ],
+     "appliesToKana": [
+      "*"
+     ],
+     "gloss": [
+      {
+       "lang": "eng",
+       "text": "eyesight"
+      },
+      {
+       "lang": "eng",
+       "text": "vision"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

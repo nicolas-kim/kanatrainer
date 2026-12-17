@@ -1,0 +1,68 @@
+<section class="kanji-card">
+  <div class="kanji-card__quiz">
+    <dl class="kanji-card__stats">
+      <div class="kanji-card__stat">
+        <dt>{{ 'flashcard.score' | translate }}</dt>
+        <dd>{{ quiz.score() }}</dd>
+      </div>
+      <div class="kanji-card__stat">
+        <dt>{{ 'flashcard.streak' | translate }}</dt>
+        <dd>{{ quiz.streak() }}</dd>
+      </div>
+    </dl>
+
+    @if (quiz.current(); as question) {
+      <p class="kanji-card__prompt">
+        {{ (question.kind === 'alone' ? 'kanji.promptAlone' : 'kanji.prompt') | translate }}
+      </p>
+      <div class="kanji-card__sheet" [class.kanji-card__sheet--alone]="question.kind === 'alone'">
+        @if (question.kind === 'alone') {
+          <span class="kanji-card__alone kanji-fallback" lang="ja">{{ question.text }}</span>
+        } @else if (parts(); as p) {
+          <p class="kanji-card__text kanji-fallback" lang="ja">
+            {{ p.before }}<u class="kanji-card__target">{{ p.target }}</u
+            >{{ p.after }}
+          </p>
+        }
+      </div>
+
+      <div class="kanji-card__answer">
+        <!-- A one-row textarea: Chrome for Android puts no autofill bar above the keyboard. -->
+        <textarea
+          #answerInput
+          pInputText
+          class="kanji-card__input"
+          rows="1"
+          wrap="off"
+          enterkeyhint="go"
+          autocomplete="off"
+          autocapitalize="off"
+          spellcheck="false"
+          [attr.aria-label]="'kanji.inputLabel' | translate"
+          [placeholder]="'kanji.inputPlaceholder' | translate"
+          (input)="onInput(answerInput, $event)"
+          (compositionend)="onInput(answerInput, $event)"
+          (beforeinput)="onBeforeInput(answerInput, $event)"
+          (keydown.enter)="onEnter(answerInput, $event)"
+        ></textarea>
+        <p-button
+          styleClass="kanji-card__skip"
+          severity="secondary"
+          variant="outlined"
+          size="large"
+          [label]="'flashcard.skip' | translate"
+          (onClick)="onSkip()"
+        />
+      </div>
+    } @else {
+      <div class="kanji-card__sheet"></div>
+      <p class="kanji-card__empty" role="status">{{ emptyMessage() | translate }}</p>
+    }
+
+    <div class="kanji-card__meaning-slot" aria-live="polite">
+      @if (shownLast(); as last) {
+        <kat-kanji-meaning [result]="last" (closed)="onCloseMeaning()" />
+      }
+    </div>
+  </div>
+</section>

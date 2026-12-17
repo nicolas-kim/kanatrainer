@@ -1,0 +1,31 @@
+<section class="kanji-stats-view">
+  <h2 class="kanji-stats-view__title">{{ 'kanji.stats.title' | translate }}</h2>
+  @if (levels().length > 0) {
+    <ul class="kanji-stats-view__levels">
+      @for (row of levels(); track row.level) {
+        <li class="kanji-stats-view__level" [style.--accuracy]="row.accuracy + '%'">
+          <span class="kanji-stats-view__level-label">{{
+            'kanji.level' | translate: { level: row.level }
+          }}</span>
+          <span class="kanji-stats-view__accuracy">{{ row.accuracy }}%</span>
+        </li>
+      }
+    </ul>
+    @if (weakest().length > 0) {
+      <h3 class="kanji-stats-view__weak-title">{{ 'kanji.stats.weakest' | translate }}</h3>
+      <ul class="kanji-stats-view__weak">
+        @for (item of weakest(); track item.entry.glyph) {
+          <li class="kanji-stats-view__weak-item">
+            <span class="kanji-stats-view__glyph kanji-fallback" lang="ja">{{
+              item.entry.glyph
+            }}</span>
+            <span class="kanji-stats-view__meaning">{{ item.entry.meanings[0] }}</span>
+            <span class="kanji-stats-view__accuracy">{{ item.accuracy }}%</span>
+          </li>
+        }
+      </ul>
+    }
+  } @else {
+    <p class="kanji-stats-view__empty">{{ 'kanji.stats.empty' | translate }}</p>
+  }
+</section>

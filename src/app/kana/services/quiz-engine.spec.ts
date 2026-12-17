@@ -1,7 +1,7 @@
 import { signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 
-import { QuizEngine } from './quiz-engine';
+import { normalizeAnswer, QuizEngine } from './quiz-engine';
 
 interface Item {
   key: string;
@@ -125,5 +125,35 @@ describe('QuizEngine', () => {
     // Act / Assert
     expect(engine.isFinalAnswer('n')).toBe(false);
     expect(engine.isFinalAnswer('nn')).toBe(true);
+  });
+
+  it('checks the answers from answersOf when given', () => {
+    const poolSignal = signal<Item[]>([{ key: 'hito', romaji: ['hito'] }]);
+    const engine = TestBed.runInInjectionContext(
+      () =>
+        new QuizEngine<Item>({
+          pool: poolSignal,
+          keyOf: (i) => i.key,
+          weightFor: () => 1,
+          recordResult: () => undefined,
+          recentWindow: () => 1,
+          answersOf: (i) => [...i.romaji, 'ひと', 'ひとつ'],
+        }),
+    );
+    TestBed.tick();
+
+    expect(engine.check('hito')).toBe(true);
+    expect(engine.check('ヒト')).toBe(true);
+    expect(engine.isFinalAnswer('ひと')).toBe(false);
+    expect(engine.isFinalAnswer('ひとつ')).toBe(true);
+  });
+});
+
+describe('normalizeAnswer', () => {
+  it('folds full-width romaji, half-width and full-width katakana', () => {
+    expect(normalizeAnswer(' ＳＨＩ ')).toBe('shi');
+    expect(normalizeAnswer('ﾋﾄ')).toBe('ひと');
+    expect(normalizeAnswer('ジュウ')).toBe('じゅう');
+    expect(normalizeAnswer('ひと')).toBe('ひと');
   });
 });

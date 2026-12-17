@@ -1,0 +1,53 @@
+<section class="kana-word-level-picker">
+  <h2 class="kana-word-level-picker__title">{{ 'kanaWords.levels.title' | translate }}</h2>
+  @for (script of scripts; track script) {
+    @let scriptName = 'scripts.' + script | translate;
+    <div class="kana-word-level-picker__script-header">
+      <h3 class="kana-word-level-picker__script">{{ scriptName }}</h3>
+      <div class="kana-word-level-picker__bulk">
+        <p-button
+          styleClass="kana-word-level-picker__all"
+          severity="secondary"
+          variant="text"
+          size="small"
+          [label]="'grid.all' | translate"
+          [ariaLabel]="'kanaWords.levels.allLabel' | translate: { script: scriptName }"
+          (onClick)="selection.setAll(script, true)"
+        />
+        <p-button
+          styleClass="kana-word-level-picker__none"
+          severity="secondary"
+          variant="text"
+          size="small"
+          [label]="'grid.none' | translate"
+          [ariaLabel]="'kanaWords.levels.noneLabel' | translate: { script: scriptName }"
+          (onClick)="selection.setAll(script, false)"
+        />
+      </div>
+    </div>
+    <div class="kana-word-level-picker__levels">
+      @for (level of levels; track level) {
+        <p-togglebutton
+          styleClass="kat-togglebutton-tile"
+          [ariaLabel]="
+            'kanaWords.levels.tileLabel'
+              | translate: { script: scriptName, level, count: selection.countFor(script, level) }
+          "
+          [ngModel]="selection.isActive(script, level)"
+          (onChange)="selection.toggle(script, level)"
+        >
+          <ng-template #content>
+            <span class="kana-word-level-picker__tile-level">{{
+              'kanaWords.levels.level' | translate: { level }
+            }}</span>
+            <!-- &ngsp; keeps a space between level and count in the accessible name -->
+            &ngsp;
+            <span class="kana-word-level-picker__tile-count">{{
+              'kanaWords.levels.count' | translate: { count: selection.countFor(script, level) }
+            }}</span>
+          </ng-template>
+        </p-togglebutton>
+      }
+    </div>
+  }
+</section>

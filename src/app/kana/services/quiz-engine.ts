@@ -1,8 +1,15 @@
 import { effect, signal, Signal, untracked } from '@angular/core';
 
-/** NFKC folds full-width romaji (ｓｈｉ) and the ideographic space to ASCII. */
+/**
+ * NFKC folds full-width romaji (ｓｈｉ) and the ideographic space to ASCII, and half-width
+ * katakana to full-width; katakana then folds to hiragana, so a kana answer matches either way.
+ */
 export const normalizeAnswer = (input: string): string =>
-  input.normalize('NFKC').trim().toLowerCase();
+  input
+    .normalize('NFKC')
+    .trim()
+    .toLowerCase()
+    .replace(/[\u30A1-\u30F6]/g, (c) => String.fromCharCode(c.charCodeAt(0) - 0x60));
 
 export interface QuizEngineConfig<T> {
   pool: Signal<T[]>;
@@ -11,6 +18,8 @@ export interface QuizEngineConfig<T> {
   recordResult: (item: T, correct: boolean) => void;
   /** How many most-recent draws are excluded from the next draw. */
   recentWindow: (poolSize: number) => number;
+  /** Every accepted answer of an item, normalized; its romaji spellings by default. */
+  answersOf?: (item: T) => string[];
 }
 
 /** Upper bound on remembered draws; windows larger than this are clamped. */
@@ -76,7 +85,7 @@ export class QuizEngine<T extends { romaji: string[] }> {
   check(input: string): boolean {
     const item = this._current();
     const answer = normalizeAnswer(input);
-    return !!item && answer !== '' && item.romaji.includes(answer);
+    return !!item && answer !== '' && this.answersOf(item).includes(answer);
   }
 
   /**
@@ -87,8 +96,14 @@ export class QuizEngine<T extends { romaji: string[] }> {
     const item = this._current();
     const answer = normalizeAnswer(input);
     return (
-      !!item && this.check(answer) && !item.romaji.some((r) => r !== answer && r.startsWith(answer))
+      !!item &&
+      this.check(answer) &&
+      !this.answersOf(item).some((r) => r !== answer && r.startsWith(answer))
     );
+  }
+
+  private answersOf(item: T): string[] {
+    return this.config.answersOf?.(item) ?? item.romaji;
   }
 
   submit(input: string): boolean {

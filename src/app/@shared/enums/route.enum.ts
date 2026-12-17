@@ -2,5 +2,6 @@ export enum RouteEnum {
   Default,
   Kana,
   Kanji,
-  Words,
+  KanaWords,
+  Sources,
 }

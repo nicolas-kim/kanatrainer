@@ -1,0 +1,81 @@
+// The answer card shown after each answer on the Kana words and Kanji pages. Include it on
+// the card's block; the block's elements must be named __status, __label and __close.
+
+// The padded grid that holds the card's rows.
+@mixin meaning-card-body {
+  display: grid;
+  align-content: start;
+  gap: var(--kat-space-2);
+  padding: var(--kat-space-3) var(--kat-space-4);
+}
+
+// Look shared by both cards: an outcome bar on the left, the outcome line set apart from
+// the content, muted inline labels and a close button in the corner. Pass $body: false when
+// the rows sit in an inner element (a scroll area) that includes meaning-card-body itself.
+@mixin meaning-card($body: true) {
+  @if $body {
+    @include meaning-card-body;
+  }
+
+  position: relative;
+  border-left: 4px solid var(--kat-color-muted);
+  border-radius: var(--kat-radius-sheet);
+
+  p {
+    margin: 0;
+  }
+
+  // In the corner, beside the outcome line, so it takes no row of the grid.
+  > p-button {
+    position: absolute;
+    top: var(--kat-space-2);
+    right: var(--kat-space-2);
+  }
+
+  &--correct {
+    border-left-color: var(--kat-color-accent);
+  }
+
+  &--missed {
+    border-left-color: var(--kat-color-miss);
+  }
+
+  &__status {
+    display: flex;
+    align-items: center;
+    gap: var(--kat-space-2);
+    margin-bottom: var(--kat-space-2);
+    padding-right: var(--kat-space-8); // clear of the close button
+    font-weight: 600;
+  }
+
+  &--correct &__status {
+    color: var(--kat-color-accent);
+  }
+
+  &--missed &__status {
+    color: var(--kat-color-miss);
+  }
+
+  &__label {
+    color: var(--kat-color-muted);
+    font-weight: 400;
+    font-size: var(--kat-text-sm);
+  }
+}
+
+// Wide screens: the slot that holds the card floats beside the quiz, over the top of the
+// right column, and the card inside it becomes a raised sheet.
+@mixin meaning-popin-slot {
+  position: absolute;
+  top: 0;
+  left: calc(100% + var(--kat-space-12));
+  width: 24rem;
+
+  > * {
+    display: block;
+    box-shadow: 0 0.5rem 1.5rem rgb(0 0 0 / 12%);
+    border-radius: var(--kat-radius-sheet);
+    background-color: var(--kat-color-sheet);
+  }
+}

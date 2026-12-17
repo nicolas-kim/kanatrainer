@@ -1,0 +1,90 @@
+name: Refresh kanji data
+
+# Run by hand only: Actions → Refresh kanji data → Run workflow, or gh workflow run kanji-data.yml.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: kanji-data
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+
+      - run: npm ci
+
+      - name: Generate kanji data
+        shell: bash
+        run: npm run kanji:generate 2>&1 | tee "$RUNNER_TEMP/generate.log"
+
+      - run: npm test
+
+      - name: Open a pull request when the data changed
+        shell: bash
+        run: |
+          if [ -z "$(git status --porcelain src/assets/kanji)" ]; then
+            echo "Kanji data is unchanged, no pull request."
+            exit 0
+          fi
+
+          day="$(date -u +%Y-%m-%d)"
+          branch="chore/kanji-data-${day}"
+
+          # The PR body is the generator report (everything from the "Report" heading on).
+          # Fall back to the whole log when there is no "Report" heading.
+          report="$RUNNER_TEMP/report.txt"
+          sed -n '/^Report$/,$p' "$RUNNER_TEMP/generate.log" > "$report"
+          [ -s "$report" ] || cp "$RUNNER_TEMP/generate.log" "$report"
+
+          {
+            echo "Refresh of the kanji data (${day}). Review the report, then merge."
+            echo
+            echo "Lessons are cut only from kanji that have questions, so a refresh can shift which kanji"
+            echo "the later lessons of a level hold. Check the lesson counts in the report below."
+            echo
+            echo '```'
+            cat "$report"
+            echo '```'
+          } > "$RUNNER_TEMP/pr-body.md"
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898+github-actions[bot]@users.noreply.github.com"
+
+          git checkout -B "$branch"
+          git add src/assets/kanji
+          git commit -m "chore: refresh kanji data (${day})"
+          git push --force origin "$branch"
+
+          number="$(gh pr list --head "$branch" --base main --state open --json number --jq '.[].number')"
+          if [ -n "$number" ]; then
+            echo "A pull request for ${branch} is already open, branch updated."
+          else
+            url="$(gh pr create --base main --head "$branch" \
+              --title "chore: refresh kanji data (${day})" \
+              --body-file "$RUNNER_TEMP/pr-body.md")"
+            number="${url##*/}"
+          fi
+
+          # This pull request supersedes the earlier refreshes still open.
+          gh pr list --base main --state open --limit 100 --json number,headRefName \
+            --jq ".[] | select(.headRefName | startswith(\"chore/kanji-data-\")) | select(.headRefName != \"${branch}\") | .number" \
+            > "$RUNNER_TEMP/stale-prs.txt"
+          while read -r old; do
+            gh pr close "$old" --comment "Superseded by #${number}" --delete-branch
+          done < "$RUNNER_TEMP/stale-prs.txt"

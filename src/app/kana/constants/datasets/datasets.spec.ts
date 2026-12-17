@@ -1,7 +1,6 @@
 import { KANA_ROW_GROUPS } from 'app/kana/constants/kana-groups.constant';
 import { HIRAGANA } from 'app/kana/constants/datasets/hiragana.dataset';
 import { KATAKANA } from 'app/kana/constants/datasets/katakana.dataset';
-import { KANJI_STUB } from 'app/kana/constants/datasets/kanji.dataset.stub';
 import { KanaRow } from 'app/kana/enums/kana-row.enum';
 import { Script } from 'app/kana/enums/script.enum';
 import { KanaChar } from 'app/kana/models/kana-char.model';
@@ -91,14 +90,9 @@ describe('kana datasets', () => {
     expect(KATAKANA).toHaveLength(137);
   });
 
-  it('has an empty kanji stub', () => {
-    expect(KANJI_STUB).toEqual([]);
-  });
-
   it('uses string enum values for scripts and rows', () => {
     expect(Script.Hiragana).toBe('hiragana');
     expect(Script.Katakana).toBe('katakana');
-    expect(Script.Kanji).toBe('kanji');
     expect(KanaRow.K).toBe('k');
     expect(KanaRow.KY).toBe('ky');
   });

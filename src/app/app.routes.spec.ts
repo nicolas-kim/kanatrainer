@@ -4,10 +4,11 @@ import { provideRouter } from '@angular/router';
 import { RouterTestingHarness } from '@angular/router/testing';
 import { provideTranslateService } from '@ngx-translate/core';
 
+import { FEATURE_FLAGS_TOKEN } from 'app/kana/constants/feature-flags.constant';
 import { routes } from './app.routes';
 
 describe('app routes', () => {
-  it('redirects direct navigation to the disabled kanji URL to the kana page', async () => {
+  it('serves /kanji with the default flags', async () => {
     TestBed.configureTestingModule({
       providers: [provideRouter(routes), provideTranslateService()],
     });
@@ -15,8 +16,35 @@ describe('app routes', () => {
 
     await harness.navigateByUrl('/kanji');
 
+    expect(TestBed.inject(Location).path()).toBe('/kanji');
+    expect((harness.routeNativeElement as HTMLElement).tagName.toLowerCase()).toBe('kat-kanji');
+  });
+
+  it('redirects /kanji to the kana page when the flag is off', async () => {
+    TestBed.configureTestingModule({
+      providers: [
+        provideRouter(routes),
+        provideTranslateService(),
+        { provide: FEATURE_FLAGS_TOKEN, useValue: { kanji: false } },
+      ],
+    });
+    const harness = await RouterTestingHarness.create();
+
+    await harness.navigateByUrl('/kanji');
+
     expect(TestBed.inject(Location).path()).toBe('/kana');
-    expect((harness.routeNativeElement as HTMLElement).tagName.toLowerCase()).not.toBe('kat-kanji');
+  });
+
+  it('navigates to /sources and renders the sources page', async () => {
+    TestBed.configureTestingModule({
+      providers: [provideRouter(routes), provideTranslateService()],
+    });
+    const harness = await RouterTestingHarness.create();
+
+    await harness.navigateByUrl('/sources');
+
+    expect(TestBed.inject(Location).path()).toBe('/sources');
+    expect((harness.routeNativeElement as HTMLElement).tagName).toBe('KAT-SOURCES');
   });
 
   it('sends the old /trainer URL to the kana page', async () => {
@@ -31,14 +59,14 @@ describe('app routes', () => {
     expect((harness.routeNativeElement as HTMLElement).tagName).toBe('KAT-KANA');
   });
 
-  it('navigates to /words and renders the words page', async () => {
+  it('navigates to /kana-words and renders the kana words page', async () => {
     TestBed.configureTestingModule({
       providers: [provideRouter(routes), provideTranslateService()],
     });
     const harness = await RouterTestingHarness.create();
 
-    await harness.navigateByUrl('/words');
+    await harness.navigateByUrl('/kana-words');
 
-    expect((harness.routeNativeElement as HTMLElement).tagName).toBe('KAT-WORDS');
+    expect((harness.routeNativeElement as HTMLElement).tagName).toBe('KAT-KANA-WORDS');
   });
 });

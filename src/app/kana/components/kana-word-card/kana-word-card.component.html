@@ -1,0 +1,68 @@
+<section class="kana-word-card">
+  <div class="kana-word-card__quiz">
+    <dl class="kana-word-card__stats">
+      <div class="kana-word-card__stat">
+        <dt>{{ 'flashcard.score' | translate }}</dt>
+        <dd>{{ quiz.score() }}</dd>
+      </div>
+      <div class="kana-word-card__stat">
+        <dt>{{ 'flashcard.streak' | translate }}</dt>
+        <dd>{{ quiz.streak() }}</dd>
+      </div>
+    </dl>
+
+    @if (quiz.current(); as word) {
+      <div class="kana-word-card__sheet">
+        <div
+          class="kana-word-card__cells kana-font--{{ settings.font() }}"
+          [style.--count]="cells().length"
+          lang="ja"
+        >
+          @for (char of cells(); track $index) {
+            <span class="kana-word-card__cell">{{ char }}</span>
+          }
+        </div>
+      </div>
+
+      <div class="kana-word-card__answer">
+        <!-- A one-row textarea: Chrome for Android puts no autofill bar above the keyboard. -->
+        <textarea
+          #answerInput
+          pInputText
+          class="kana-word-card__input"
+          rows="1"
+          wrap="off"
+          enterkeyhint="go"
+          autocomplete="off"
+          autocapitalize="off"
+          spellcheck="false"
+          [attr.aria-label]="'flashcard.inputLabel' | translate"
+          [placeholder]="'flashcard.inputPlaceholder' | translate"
+          (input)="onInput(answerInput, $event)"
+          (compositionend)="onInput(answerInput, $event)"
+          (beforeinput)="onBeforeInput(answerInput, $event)"
+          (keydown.enter)="onEnter(answerInput, $event)"
+        ></textarea>
+        <p-button
+          styleClass="kana-word-card__skip"
+          severity="secondary"
+          variant="outlined"
+          size="large"
+          [label]="'flashcard.skip' | translate"
+          (onClick)="onSkip()"
+        />
+      </div>
+    } @else {
+      <div class="kana-word-card__sheet">
+        <div class="kana-word-card__cells"></div>
+      </div>
+      <p class="kana-word-card__empty">{{ 'kanaWords.emptyState' | translate }}</p>
+    }
+
+    <div class="kana-word-card__meaning-slot" aria-live="polite">
+      @if (shownLast(); as last) {
+        <kat-kana-word-meaning [result]="last" (closed)="onCloseMeaning()" />
+      }
+    </div>
+  </div>
+</section>

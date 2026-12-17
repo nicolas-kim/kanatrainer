@@ -1,4 +1,8 @@
-<section class="kanji">
-  <h2>{{ 'kanji.title' | translate }}</h2>
-  <p>{{ 'kanji.comingSoon' | translate }}</p>
-</section>
+<main class="kanji">
+  <kat-kanji-card class="kanji__card" />
+  <div class="kanji__panels">
+    <kat-kanji-lesson-picker />
+    <kat-options-panel variant="kanji" />
+    <kat-kanji-stats-view />
+  </div>
+</main>

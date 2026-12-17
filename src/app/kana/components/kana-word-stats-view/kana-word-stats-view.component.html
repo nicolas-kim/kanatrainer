@@ -1,0 +1,38 @@
+<section class="kana-word-stats-view">
+  <h2 class="kana-word-stats-view__title">{{ 'kanaWords.stats.title' | translate }}</h2>
+  @if (levels().length > 0) {
+    <ul class="kana-word-stats-view__levels">
+      @for (row of levels(); track row.script + row.level) {
+        <li class="kana-word-stats-view__level" [style.--accuracy]="row.accuracy + '%'">
+          <span class="kana-word-stats-view__level-label"
+            >{{ 'scripts.' + row.script | translate }} ·
+            {{
+              'kanaWords.levels.level'
+                | translate
+                  : {
+                      level: row.level,
+                    }
+            }}</span
+          >
+          <span class="kana-word-stats-view__accuracy">{{ row.accuracy }}%</span>
+        </li>
+      }
+    </ul>
+    @if (weakest().length > 0) {
+      <h3 class="kana-word-stats-view__weak-title">{{ 'kanaWords.stats.weakest' | translate }}</h3>
+      <ul class="kana-word-stats-view__weak">
+        @for (item of weakest(); track item.word.key) {
+          <li class="kana-word-stats-view__weak-item">
+            <span class="kana-word-stats-view__kana kana-font--{{ settings.font() }}" lang="ja">{{
+              item.word.kana
+            }}</span>
+            <span class="kana-word-stats-view__meaning">{{ item.word.meaning }}</span>
+            <span class="kana-word-stats-view__accuracy">{{ item.accuracy }}%</span>
+          </li>
+        }
+      </ul>
+    }
+  } @else {
+    <p class="kana-word-stats-view__empty">{{ 'kanaWords.stats.empty' | translate }}</p>
+  }
+</section>

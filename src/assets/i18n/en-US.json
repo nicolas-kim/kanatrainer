@@ -1,12 +1,12 @@
 {
   "title": "Kana Trainer",
-  "words": {
-    "title": "Words",
+  "kanaWords": {
+    "title": "Kana words",
     "emptyState": "Pick at least one level to start practicing.",
     "correct": "Correct",
     "missed": "Missed",
-    "lastLabel": "Last word",
     "meaningLabel": "Meaning",
+    "kanjiLabel": "Kanji",
     "closeMeaning": "Hide last word",
     "levels": {
       "title": "Levels to practice",
@@ -17,7 +17,7 @@
       "noneLabel": "Clear all {{script}} levels"
     },
     "stats": {
-      "title": "Word stats",
+      "title": "Kana word stats",
       "weakest": "Weakest words",
       "empty": "Answer a few words to see your stats."
     }
@@ -25,16 +25,88 @@
   "nav": {
     "label": "Practice mode",
     "kana": "Kana",
-    "words": "Words"
+    "kanaWords": "Kana words",
+    "kanji": "Kanji"
+  },
+  "footer": {
+    "credit": "Kanji data: KANJIDIC2 & JMdict (EDRDG, CC BY-SA 4.0), Tatoeba (CC BY 2.0 FR), JLPT lists by Jonathan Waller (CC BY).",
+    "sources": "Sources"
+  },
+  "sources": {
+    "title": "Sources",
+    "licence": "Licence:",
+    "edrdg": {
+      "name": "JMdict/EDICT and KANJIDIC (EDRDG)",
+      "jmdictLink": "JMdict/EDICT project",
+      "kanjidicLink": "KANJIDIC project",
+      "licenceLink": "EDRDG licence",
+      "use": "This site uses the JMdict/EDICT and KANJIDIC dictionary files. These files are the property of the Electronic Dictionary Research and Development Group, and are used in conformance with the Group’s licence. They provide the kanji meanings, readings and stroke counts, and the target words with their readings and English glosses."
+    },
+    "jmdictSimplified": {
+      "name": "jmdict-simplified",
+      "use": "The JMdict and KANJIDIC2 data are read through jmdict-simplified, a JSON conversion of the EDRDG files."
+    },
+    "tatoeba": {
+      "name": "Tatoeba",
+      "termsLink": "Tatoeba terms of use",
+      "use": "The example sentences, their English translations and the furigana over them come from Tatoeba. Each sentence credits its authors, and the author of its furigana when a person wrote them."
+    },
+    "jlpt": {
+      "name": "JLPT kanji lists (Jonathan Waller)",
+      "use": "The JLPT level of each kanji comes from the lists by Jonathan Waller, via the kanji-data project."
+    },
+    "fonts": {
+      "name": "Noto Sans JP, Noto Serif JP, Klee One, Shippori Antique",
+      "use": "The Japanese fonts of the site, all under the SIL Open Font License 1.1."
+    },
+    "closing": "The kanji data generated from these sources is published under CC BY-SA 4.0."
   },
   "kanji": {
     "title": "Kanji",
-    "comingSoon": "Kanji practice is coming soon."
+    "emptyState": "Pick at least one lesson to start practicing.",
+    "loadingState": "Loading the questions of your lessons…",
+    "errorState": "Could not load the questions of your lessons. Retry from the Lessons panel.",
+    "prompt": "Type the reading of the underlined word",
+    "promptAlone": "Type the reading of this kanji",
+    "inputLabel": "Reading, in romaji or kana",
+    "inputPlaceholder": "Type romaji or kana",
+    "showDetails": "Show kanji details ({{count}})",
+    "hideDetails": "Hide kanji details",
+    "correct": "Correct",
+    "missed": "Missed",
+    "closeMeaning": "Hide last answer",
+    "translationLabel": "Translation",
+    "wordLabel": "Word",
+    "alsoRead": "Also read: {{readings}}",
+    "on": "On",
+    "kun": "Kun",
+    "level": "N{{level}}",
+    "strokes": "{{count}} strokes",
+    "credit": "Sentence #{{jaId}} by {{jaAuthor}}, translation #{{enId}} by {{enAuthor}}, Tatoeba, CC BY 2.0 FR",
+    "unknownAuthor": "Tatoeba contributors",
+    "furiganaCredit": "Furigana by {{author}}.",
+    "lessons": {
+      "title": "Lessons",
+      "lesson": "Lesson {{lesson}}",
+      "count": "{{count}} questions",
+      "tileLabel": "N{{level}} lesson {{lesson}}, {{count}} questions",
+      "allLabel": "Select all N{{level}} lessons",
+      "noneLabel": "Clear all N{{level}} lessons",
+      "loading": "Loading lessons…",
+      "indexError": "Could not load the lessons.",
+      "levelLoading": "Loading N{{level}}…",
+      "error": "Could not load N{{level}}.",
+      "retry": "Retry"
+    },
+    "stats": {
+      "title": "Kanji stats",
+      "weakest": "Weakest kanji",
+      "empty": "Answer a few kanji to see your stats."
+    }
   },
   "scripts": {
     "hiragana": "Hiragana",
-    "katakana": "Katakana",
-    "kanji": "Kanji"
+    "katakana": "Katakana"
   },
   "fonts": {
     "noto-sans": "Sans",
@@ -100,7 +172,8 @@
     "hintOff": "Hint hidden",
     "resetStats": "Reset stats",
     "confirmPromptKana": "Reset all kana stats? This can’t be undone.",
-    "confirmPromptWords": "Reset all word stats? This can’t be undone.",
+    "confirmPromptKanji": "Reset all kanji stats? This can’t be undone.",
+    "confirmPromptKanaWords": "Reset all kana word stats? This can’t be undone.",
     "confirm": "Reset",
     "cancel": "Cancel"
   },

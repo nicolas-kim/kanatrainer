@@ -1,0 +1,169 @@
+@let q = result().question;
+<div
+  class="kanji-meaning"
+  [class.kanji-meaning--correct]="result().correct"
+  [class.kanji-meaning--missed]="!result().correct"
+>
+  <p-button
+    styleClass="kanji-meaning__close"
+    icon="pi pi-times"
+    variant="text"
+    severity="secondary"
+    size="small"
+    [rounded]="true"
+    [ariaLabel]="'kanji.closeMeaning' | translate"
+    (onClick)="closed.emit()"
+  />
+  <ng-scrollbar class="kanji-meaning__scroll" appearance="compact">
+    <div class="kanji-meaning__body">
+      <span class="kanji-meaning__status">
+        <i
+          class="pi"
+          [class.pi-check]="result().correct"
+          [class.pi-times]="!result().correct"
+          aria-hidden="true"
+        ></i>
+        <span class="kanji-meaning__status-text">{{
+          (result().correct ? 'kanji.correct' : 'kanji.missed') | translate
+        }}</span>
+      </span>
+
+      <p class="kanji-meaning__sentence kanji-fallback" lang="ja">
+        @for (run of sentence(); track $index) {
+          @if (run.target) {
+            <u class="kanji-meaning__target"
+              ><ng-container *ngTemplateOutlet="sentenceParts; context: { $implicit: run.parts }"
+            /></u>
+          } @else {
+            <ng-container *ngTemplateOutlet="sentenceParts; context: { $implicit: run.parts }" />
+          }
+        }
+      </p>
+      <!-- Plain text sits in a span (whitespace-only nodes between elements are dropped); wbr marks
+           where the line may wrap. -->
+      <ng-template #sentenceParts let-parts>
+        @for (part of parts; track $index) {
+          @if (part.breakBefore) {
+            <wbr />
+          }
+          @if (part.rt) {
+            <ruby
+              >{{ part.text }}<rt class="kana-font--{{ settings.font() }}">{{ part.rt }}</rt></ruby
+            >
+          } @else {
+            <span>{{ part.text }}</span>
+          }
+        }
+      </ng-template>
+
+      @if (q.translation) {
+        <p class="kanji-meaning__translation">
+          <span class="kanji-meaning__label">{{ 'kanji.translationLabel' | translate }}</span>
+          {{ q.translation }}
+        </p>
+      }
+
+      <p class="kanji-meaning__word">
+        <span class="kanji-meaning__label">{{ 'kanji.wordLabel' | translate }}</span>
+        <span class="kanji-fallback" lang="ja">{{ q.word }}</span>
+        <span class="kana-font--{{ settings.font() }}" lang="ja">{{ q.wordReading }}</span>
+        <span>{{ q.gloss.join(', ') }}</span>
+      </p>
+
+      @if (otherReadings().length > 0) {
+        <p class="kanji-meaning__also">
+          {{ 'kanji.alsoRead' | translate: { readings: otherReadings().join('、') } }}
+        </p>
+      }
+      @if (kanji().length > 0) {
+        <!-- Phones only: the kanji details fold away so the card stays short (see the styles). -->
+        <button
+          type="button"
+          class="kanji-meaning__toggle"
+          [attr.aria-expanded]="detailsOpen()"
+          [attr.aria-controls]="detailsId"
+          (click)="detailsOpen.set(!detailsOpen())"
+        >
+          {{
+            (detailsOpen() ? 'kanji.hideDetails' : 'kanji.showDetails')
+              | translate: { count: kanji().length }
+          }}
+          <i
+            class="pi"
+            [class.pi-chevron-down]="!detailsOpen()"
+            [class.pi-chevron-up]="detailsOpen()"
+            aria-hidden="true"
+          ></i>
+        </button>
+        <div
+          class="kanji-meaning__kanji-list"
+          [class.kanji-meaning__kanji-list--open]="detailsOpen()"
+          [id]="detailsId"
+        >
+          @for (entry of kanji(); track entry.glyph) {
+            <div class="kanji-meaning__kanji">
+              <span class="kanji-meaning__glyph kanji-fallback" lang="ja">{{ entry.glyph }}</span>
+              <div class="kanji-meaning__details">
+                <span class="kanji-meaning__meanings">{{ entry.meanings.join(', ') }}</span>
+                @if (entry.onyomi.length > 0) {
+                  <span class="kana-font--{{ settings.font() }}" lang="ja"
+                    ><span class="kanji-meaning__label">{{ 'kanji.on' | translate }}</span>
+                    {{ entry.onyomi.join('、') }}</span
+                  >
+                }
+                @if (entry.kunyomi.length > 0) {
+                  <span class="kana-font--{{ settings.font() }}" lang="ja"
+                    ><span class="kanji-meaning__label">{{ 'kanji.kun' | translate }}</span>
+                    {{ kun(entry.kunyomi) }}</span
+                  >
+                }
+                <span class="kanji-meaning__label"
+                  >{{ 'kanji.level' | translate: { level: entry.level } }} ·
+                  {{
+                    'kanji.strokes'
+                      | translate
+                        : {
+                            count: entry.strokes,
+                          }
+                  }}</span
+                >
+              </div>
+            </div>
+          }
+        </div>
+      }
+      @if (q.source; as source) {
+        <p class="kanji-meaning__credit">
+          @for (part of creditParts('kanji.credit' | translate: creditParams); track $index) {
+            @switch (part) {
+              @case (JA_ID) {
+                <a [href]="tatoeba + source.ja.id" target="_blank" rel="noopener">{{
+                  source.ja.id
+                }}</a>
+              }
+              @case (EN_ID) {
+                <a [href]="tatoeba + source.en.id" target="_blank" rel="noopener">{{
+                  source.en.id
+                }}</a>
+              }
+              @case (JA_AUTHOR) {
+                <span>{{ source.ja.author ?? ('kanji.unknownAuthor' | translate) }}</span>
+              }
+              @case (EN_AUTHOR) {
+                <span>{{ source.en.author ?? ('kanji.unknownAuthor' | translate) }}</span>
+              }
+              @default {
+                <span>{{ part }}</span>
+              }
+            }
+          }
+        </p>
+        @if (source.furiganaBy; as by) {
+          <p class="kanji-meaning__credit kanji-meaning__furigana-credit">
+            {{ 'kanji.furiganaCredit' | translate: { author: by } }}
+          </p>
+        }
+      }
+    </div>
+  </ng-scrollbar>
+</div>

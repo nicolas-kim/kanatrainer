@@ -1,6 +1,6 @@
 import { InjectionToken } from '@angular/core';
 
-export const FEATURE_FLAGS = { kanji: false } as const;
+export const FEATURE_FLAGS = { kanji: true } as const;
 
 export type FeatureFlags = { readonly [K in keyof typeof FEATURE_FLAGS]: boolean };
 

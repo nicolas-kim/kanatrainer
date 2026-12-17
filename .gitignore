@@ -3,3 +3,4 @@ dist/
 .angular/
 .superpowers/
 coverage/
+scripts/kanji/.cache/

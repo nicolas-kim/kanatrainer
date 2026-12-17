@@ -1,0 +1,47 @@
+@let w = result().word;
+<div
+  class="kana-word-meaning"
+  [class.kana-word-meaning--correct]="result().correct"
+  [class.kana-word-meaning--missed]="!result().correct"
+>
+  <p-button
+    styleClass="kana-word-meaning__close"
+    icon="pi pi-times"
+    variant="text"
+    severity="secondary"
+    size="small"
+    [rounded]="true"
+    [ariaLabel]="'kanaWords.closeMeaning' | translate"
+    (onClick)="closed.emit()"
+  />
+  <span class="kana-word-meaning__status">
+    <i
+      class="pi"
+      [class.pi-check]="result().correct"
+      [class.pi-times]="!result().correct"
+      aria-hidden="true"
+    ></i>
+    <span class="kana-word-meaning__status-text">{{
+      (result().correct ? 'kanaWords.correct' : 'kanaWords.missed') | translate
+    }}</span>
+  </span>
+
+  <p class="kana-word-meaning__word">
+    <span class="kana-word-meaning__kana kana-font--{{ settings.font() }}" lang="ja">{{
+      w.kana
+    }}</span>
+    <span class="kana-word-meaning__reading">{{ w.romaji[0] }}</span>
+  </p>
+
+  <p class="kana-word-meaning__meaning">
+    <span class="kana-word-meaning__label">{{ 'kanaWords.meaningLabel' | translate }}</span>
+    <span class="kana-word-meaning__text">{{ w.meaning }}</span>
+  </p>
+
+  @if (w.kanji; as kanji) {
+    <p class="kana-word-meaning__kanji">
+      <span class="kana-word-meaning__label">{{ 'kanaWords.kanjiLabel' | translate }}</span>
+      <span class="kanji-fallback" lang="ja">{{ kanji }}</span>
+    </p>
+  }
+</div>

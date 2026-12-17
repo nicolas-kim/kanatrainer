@@ -1,0 +1,99 @@
+<section class="kanji-lesson-picker">
+  <h2 class="kanji-lesson-picker__title">{{ 'kanji.lessons.title' | translate }}</h2>
+  @switch (data.indexStatus()) {
+    @case ('ready') {
+      @for (group of groups(); track group.level) {
+        @let levelName = 'kanji.level' | translate: { level: group.level };
+        <div class="kanji-lesson-picker__level">
+          <div class="kanji-lesson-picker__level-header">
+            <h3 class="kanji-lesson-picker__level-title">{{ levelName }}</h3>
+            <div class="kanji-lesson-picker__bulk">
+              <p-button
+                styleClass="kanji-lesson-picker__all"
+                severity="secondary"
+                variant="text"
+                size="small"
+                [label]="'grid.all' | translate"
+                [ariaLabel]="'kanji.lessons.allLabel' | translate: { level: group.level }"
+                (onClick)="selection.setLevel(group.level, true)"
+              />
+              <p-button
+                styleClass="kanji-lesson-picker__none"
+                severity="secondary"
+                variant="text"
+                size="small"
+                [label]="'grid.none' | translate"
+                [ariaLabel]="'kanji.lessons.noneLabel' | translate: { level: group.level }"
+                (onClick)="selection.setLevel(group.level, false)"
+              />
+            </div>
+          </div>
+          @if (data.levelStatus(group.level) === 'loading') {
+            <p class="kanji-lesson-picker__status kanji-lesson-picker__level-loading" role="status">
+              <i class="pi pi-spin pi-spinner" aria-hidden="true"></i>
+              {{ 'kanji.lessons.levelLoading' | translate: { level: group.level } }}
+            </p>
+          } @else if (data.levelStatus(group.level) === 'error') {
+            <p class="kanji-lesson-picker__status">
+              {{ 'kanji.lessons.error' | translate: { level: group.level } }}
+              <p-button
+                styleClass="kanji-lesson-picker__retry"
+                severity="secondary"
+                variant="outlined"
+                size="small"
+                [label]="'kanji.lessons.retry' | translate"
+                (onClick)="data.ensureLevel(group.level)"
+              />
+            </p>
+          }
+          <div class="kanji-lesson-picker__lessons">
+            @for (lesson of group.lessons; track lesson.lesson) {
+              <p-togglebutton
+                styleClass="kat-togglebutton-tile"
+                [ariaLabel]="
+                  'kanji.lessons.tileLabel'
+                    | translate
+                      : {
+                          level: group.level,
+                          lesson: lesson.lesson,
+                          count: lesson.questionCount,
+                        }
+                "
+                [ngModel]="selection.isActive(group.level, lesson.lesson)"
+                (onChange)="selection.toggle(group.level, lesson.lesson)"
+              >
+                <ng-template #content>
+                  <span class="kanji-lesson-picker__tile-lesson">{{
+                    'kanji.lessons.lesson' | translate: { lesson: lesson.lesson }
+                  }}</span>
+                  <span class="kanji-lesson-picker__tile-kanji kanji-fallback" lang="ja">{{
+                    lesson.kanji.join('')
+                  }}</span>
+                  <span class="kanji-lesson-picker__tile-count">{{
+                    'kanji.lessons.count' | translate: { count: lesson.questionCount }
+                  }}</span>
+                </ng-template>
+              </p-togglebutton>
+            }
+          </div>
+        </div>
+      }
+    }
+    @case ('error') {
+      <p class="kanji-lesson-picker__status">
+        {{ 'kanji.lessons.indexError' | translate }}
+        <p-button
+          styleClass="kanji-lesson-picker__index-retry"
+          severity="secondary"
+          variant="outlined"
+          size="small"
+          [label]="'kanji.lessons.retry' | translate"
+          (onClick)="data.loadIndex()"
+        />
+      </p>
+    }
+    @default {
+      <p class="kanji-lesson-picker__status">{{ 'kanji.lessons.loading' | translate }}</p>
+    }
+  }
+</section>

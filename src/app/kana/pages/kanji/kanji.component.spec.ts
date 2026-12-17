@@ -1,19 +1,30 @@
-import { TestBed } from '@angular/core/testing';
+import { provideHttpClient } from '@angular/common/http';
+import { provideHttpClientTesting } from '@angular/common/http/testing';
+import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { provideTranslateService } from '@ngx-translate/core';
 
 import { KanjiComponent } from './kanji.component';
 
 describe('KanjiComponent', () => {
-  it('creates and renders the coming-soon key', () => {
+  let fixture: ComponentFixture<KanjiComponent>;
+  let host: HTMLElement;
+
+  beforeEach(() => {
+    localStorage.clear();
     TestBed.configureTestingModule({
       imports: [KanjiComponent],
-      providers: [provideTranslateService()],
+      providers: [provideTranslateService(), provideHttpClient(), provideHttpClientTesting()],
     });
-    const fixture = TestBed.createComponent(KanjiComponent);
-
+    fixture = TestBed.createComponent(KanjiComponent);
     fixture.detectChanges();
+    host = fixture.nativeElement;
+  });
 
-    expect(fixture.componentInstance).toBeTruthy();
-    expect((fixture.nativeElement as HTMLElement).textContent).toContain('kanji.comingSoon');
+  it('renders card, picker, options (kanji variant) and stats', () => {
+    expect(host.querySelector('kat-kanji-card')).not.toBeNull();
+    expect(host.querySelector('kat-kanji-lesson-picker')).not.toBeNull();
+    expect(host.querySelector('kat-options-panel')).not.toBeNull();
+    expect(host.querySelector('kat-kanji-stats-view')).not.toBeNull();
+    expect(host.querySelector('.options-panel__hint')).toBeNull();
   });
 });

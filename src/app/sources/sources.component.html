@@ -1,0 +1,28 @@
+<article class="sources">
+  <h2 class="sources__title">{{ 'sources.title' | translate }}</h2>
+  @for (source of sources; track source.key) {
+    <section class="sources__section">
+      <h3 class="sources__name">{{ 'sources.' + source.key + '.name' | translate }}</h3>
+      <p class="sources__text">{{ 'sources.' + source.key + '.use' | translate }}</p>
+      @if (source.licence; as licence) {
+        <p class="sources__text">
+          {{ 'sources.licence' | translate }}
+          <a class="sources__link" [href]="licence.href" target="_blank" rel="noopener">{{
+            licence.label
+          }}</a>
+        </p>
+      }
+      <ul class="sources__links">
+        @for (link of source.links; track link.href) {
+          <li>
+            @let key = labelKey(link);
+            <a class="sources__link" [href]="link.href" target="_blank" rel="noopener">{{
+              key ? (key | translate) : label(link)
+            }}</a>
+          </li>
+        }
+      </ul>
+    </section>
+  }
+  <p class="sources__closing">{{ 'sources.closing' | translate }}</p>
+</article>

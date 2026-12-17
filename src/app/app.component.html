@@ -13,12 +13,27 @@
       >
       <a
         class="app-nav__link"
-        [routerLink]="wordsPath"
+        [routerLink]="kanaWordsPath"
         routerLinkActive="app-nav__link--active"
         ariaCurrentWhenActive="page"
-        >{{ 'nav.words' | translate }}</a
+        >{{ 'nav.kanaWords' | translate }}</a
       >
+      @if (flags.kanji) {
+        <a
+          class="app-nav__link"
+          [routerLink]="kanjiPath"
+          routerLinkActive="app-nav__link--active"
+          ariaCurrentWhenActive="page"
+          >{{ 'nav.kanji' | translate }}</a
+        >
+      }
     </nav>
   </header>
   <router-outlet />
+  <footer class="app-footer">
+    <p class="app-footer__text">
+      {{ 'footer.credit' | translate }}
+      <a class="app-footer__link" [routerLink]="sourcesPath">{{ 'footer.sources' | translate }}</a>
+    </p>
+  </footer>
 </ng-scrollbar>

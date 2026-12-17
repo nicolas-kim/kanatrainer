@@ -1,0 +1,116 @@
+@use 'mixins/breakpoints' as *;
+@use 'mixins/meaning-card' as *;
+
+.kanji-meaning {
+  @include meaning-card($body: false);
+
+  // Above the scroll area, so it stays in the corner and clickable while the rows scroll.
+  // ngx-scrollbar puts its content layer at z-index 1, after the button in the page: 1 would
+  // tie, and the later layer would sit on top and take the clicks.
+  > p-button {
+    z-index: 2;
+  }
+
+  // Only the pop-in beside the quiz scrolls; on narrow screens the card grows with the page.
+  @include from-laptop-l {
+    &__scroll {
+      max-height: 70vh;
+    }
+
+    // Rows scroll under the close button: give it the sheet behind it.
+    > p-button {
+      border-radius: 50%;
+      background-color: var(--kat-color-sheet);
+      line-height: 0;
+    }
+  }
+
+  &__body {
+    @include meaning-card-body;
+  }
+
+  &__sentence {
+    font-size: var(--kat-text-lg);
+    line-height: 2;
+
+    rt {
+      font-size: 0.5em;
+    }
+  }
+
+  // The tested word, underlined as on the question.
+  &__target {
+    text-decoration-color: var(--kat-color-accent);
+    text-decoration-thickness: 3px;
+    text-underline-offset: 0.3em;
+  }
+
+  &__word {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0 var(--kat-space-2);
+    font-weight: 700;
+  }
+
+  // Phones only: a link-like button that unfolds the kanji details.
+  &__toggle {
+    display: flex;
+    align-items: center;
+    justify-self: start;
+    gap: var(--kat-space-2);
+    cursor: pointer;
+    border: 0;
+    background: none;
+    padding: 0;
+    color: var(--kat-color-accent);
+    font: inherit;
+    font-weight: 600;
+    font-size: var(--kat-text-sm);
+  }
+
+  &__kanji-list {
+    display: grid;
+    gap: var(--kat-space-2);
+  }
+
+  // Beside the quiz the card scrolls, so the details always show; on phones they fold away.
+  @include from-laptop-l {
+    &__toggle {
+      display: none;
+    }
+  }
+
+  @include below-laptop-l {
+    &__kanji-list:not(.kanji-meaning__kanji-list--open) {
+      display: none;
+    }
+  }
+
+  &__kanji {
+    display: flex;
+    align-items: center;
+    gap: var(--kat-space-3);
+    border-top: 1px solid var(--kat-color-rule);
+    padding-top: var(--kat-space-2);
+  }
+
+  &__glyph {
+    font-size: 2.5rem;
+    line-height: 1;
+  }
+
+  &__details {
+    display: grid;
+    gap: var(--kat-space-1);
+  }
+
+  &__meanings {
+    font-weight: 700;
+  }
+
+  &__credit {
+    color: var(--kat-color-muted);
+    font-size: var(--kat-text-sm);
+  }
+}

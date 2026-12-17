@@ -67,6 +67,39 @@ describe('LocalStorageService', () => {
     expect(service.read('k', 'gone')).toBe('gone');
   });
 
+  it('should move a value to its new key and drop the old one', () => {
+    // Arrange
+    localStorage.setItem('old', '{"a":1}');
+
+    // Act
+    service.renameKey('old', 'new');
+
+    // Assert
+    expect(localStorage.getItem('new')).toBe('{"a":1}');
+    expect(localStorage.getItem('old')).toBeNull();
+  });
+
+  it('should keep the value under the new key when both keys exist', () => {
+    // Arrange
+    localStorage.setItem('old', '1');
+    localStorage.setItem('new', '2');
+
+    // Act
+    service.renameKey('old', 'new');
+
+    // Assert
+    expect(localStorage.getItem('new')).toBe('2');
+    expect(localStorage.getItem('old')).toBeNull();
+  });
+
+  it('should do nothing when the old key is absent', () => {
+    // Act
+    service.renameKey('old', 'new');
+
+    // Assert
+    expect(localStorage.getItem('new')).toBeNull();
+  });
+
   it('should degrade to the fallback when localStorage throws', () => {
     // Arrange
     jest.spyOn(Storage.prototype, 'getItem').mockImplementation(() => {
@@ -83,5 +116,6 @@ describe('LocalStorageService', () => {
     expect(service.read('k', 'fallback')).toBe('fallback');
     expect(() => service.write('k', 1)).not.toThrow();
     expect(() => service.remove('k')).not.toThrow();
+    expect(() => service.renameKey('k', 'k2')).not.toThrow();
   });
 });

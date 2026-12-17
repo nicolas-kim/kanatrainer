@@ -1,13 +1,18 @@
-// A square from a kana practice notebook: framed, with dashed centre guides.
-@mixin practice-square($dash: 0.5rem, $line: 1px) {
+// The dashed centre guides of a practice square, over the sheet colour, without the frame.
+@mixin practice-guides($dash: 0.5rem, $line: 1px) {
   $guide: var(--kat-color-guide);
-  border: $line solid $guide;
   background:
     repeating-linear-gradient(to bottom, $guide 0 $dash, transparent $dash calc($dash * 2)) center /
       $line 100% no-repeat,
     repeating-linear-gradient(to right, $guide 0 $dash, transparent $dash calc($dash * 2)) center /
       100% $line no-repeat,
     var(--kat-color-sheet);
+}
 
+// A square from a kana practice notebook: framed, with dashed centre guides.
+@mixin practice-square($dash: 0.5rem, $line: 1px) {
+  @include practice-guides($dash, $line);
+
+  border: $line solid var(--kat-color-guide);
   aspect-ratio: 1;
 }

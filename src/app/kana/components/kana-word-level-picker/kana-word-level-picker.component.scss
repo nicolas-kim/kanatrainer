@@ -1,0 +1,36 @@
+.kana-word-level-picker {
+  &__script-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--kat-space-2);
+    margin: var(--kat-space-4) 0 var(--kat-space-2);
+  }
+
+  &__script {
+    margin: 0;
+  }
+
+  &__bulk {
+    display: flex;
+    gap: var(--kat-space-1);
+  }
+
+  &__levels {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(5.5rem, 1fr));
+    gap: var(--kat-space-2);
+  }
+
+  &__tile-level {
+    font-size: var(--kat-text-lg);
+    line-height: 1.2;
+  }
+
+  &__tile-count {
+    font-weight: 400;
+    font-size: var(--kat-text-xs);
+    line-height: 1.2;
+    white-space: nowrap;
+  }
+}

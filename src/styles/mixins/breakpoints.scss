@@ -13,3 +13,12 @@ $breakpoint-laptop-l: 960px;
     @content;
   }
 }
+
+$breakpoint-mobile-l: 460px;
+
+// Mixin for narrow phones (460px and below): too narrow for the header on one line
+@mixin below-mobile-l {
+  @media (max-width: #{$breakpoint-mobile-l}) {
+    @content;
+  }
+}

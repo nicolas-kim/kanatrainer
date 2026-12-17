@@ -2,6 +2,7 @@ import {
   afterNextRender,
   ChangeDetectionStrategy,
   Component,
+  computed,
   ElementRef,
   inject,
   Injector,
@@ -15,11 +16,18 @@ import { SelectButtonModule } from 'primeng/selectbutton';
 import { ToggleButtonModule } from 'primeng/togglebutton';
 
 import { KanaFont } from 'app/kana/enums/kana-font.enum';
+import { KanjiStatsService } from 'app/kana/services/kanji-stats.service';
 import { SettingsService } from 'app/kana/services/settings.service';
 import { SrsStatsService } from 'app/kana/services/srs-stats.service';
-import { WordStatsService } from 'app/kana/services/word-stats.service';
+import { KanaWordStatsService } from 'app/kana/services/kana-word-stats.service';
 
 let nextId = 0;
+
+const PROMPT_KEYS = {
+  kana: 'options.confirmPromptKana',
+  'kana-words': 'options.confirmPromptKanaWords',
+  kanji: 'options.confirmPromptKanji',
+};
 
 @Component({
   selector: 'kat-options-panel',
@@ -31,12 +39,15 @@ let nextId = 0;
 export class OptionsPanelComponent {
   protected readonly settings = inject(SettingsService);
   private readonly srsStats = inject(SrsStatsService);
-  private readonly wordStats = inject(WordStatsService);
+  private readonly kanaWordStats = inject(KanaWordStatsService);
+  private readonly kanjiStats = inject(KanjiStatsService);
   private readonly host: ElementRef<HTMLElement> = inject(ElementRef);
   private readonly injector = inject(Injector);
 
-  /** `words` hides the kana-only hint toggle and resets word stats instead of kana stats. */
-  readonly variant = input<'kana' | 'words'>('kana');
+  /** `kana-words` and `kanji` hide the kana-only hint toggle and reset their own stats, not kana stats. */
+  readonly variant = input<'kana' | 'kana-words' | 'kanji'>('kana');
+
+  protected readonly promptKey = computed(() => PROMPT_KEYS[this.variant()]);
 
   protected readonly fontLabelId = `kat-options-font-label-${nextId++}`;
   protected readonly fontOptions = Object.values(KanaFont).map((font) => ({
@@ -58,7 +69,12 @@ export class OptionsPanelComponent {
   }
 
   protected confirmReset(): void {
-    (this.variant() === 'words' ? this.wordStats : this.srsStats).reset();
+    const stores = {
+      kana: this.srsStats,
+      'kana-words': this.kanaWordStats,
+      kanji: this.kanjiStats,
+    };
+    stores[this.variant()].reset();
     this.closePrompt();
   }
 

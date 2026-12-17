@@ -1,6 +1,34 @@
+@use 'mixins/breakpoints' as *;
+
 .kanji {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--kat-space-8);
   margin: 0 auto;
-  padding: 2rem 1rem;
-  max-width: 40rem;
-  text-align: center;
+  padding: var(--kat-space-6) var(--kat-space-4) var(--kat-space-12);
+  max-width: var(--kat-content-width);
+
+  &__card {
+    display: block;
+  }
+
+  &__panels {
+    display: flex;
+    flex-direction: column;
+    gap: var(--kat-space-8);
+    min-width: 0;
+  }
+
+  @include from-laptop-l {
+    grid-template-columns: 28rem minmax(0, 1fr);
+    align-items: start;
+    gap: var(--kat-space-12);
+    padding-top: var(--kat-space-8);
+
+    // The card fills the row so its sticky quiz block (see kanji-card) has the whole
+    // row height to move in, as the kana card does with its taller panels.
+    &__card {
+      align-self: stretch;
+    }
+  }
 }

@@ -122,7 +122,8 @@ describe('KanaGridComponent', () => {
     expect(none.getAttribute('aria-label')).toBe('Select none of the Hiragana rows');
   });
 
-  it('does not render a kanji section while the kanji flag is off', () => {
+  it('renders only the hiragana and katakana sections', () => {
+    expect(el().querySelectorAll('.kana-grid__script')).toHaveLength(2);
     expect(el().textContent).not.toContain('scripts.kanji');
   });
 

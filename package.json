@@ -8,6 +8,7 @@
     "watch": "ng build --watch --configuration development",
     "test": "jest --no-cache",
     "lint": "ng lint",
+    "kanji:generate": "tsx --max-old-space-size=4096 --tsconfig scripts/kanji/tsconfig.json scripts/kanji/generate.ts",
     "lint:fix": "ng lint --fix"
   },
   "private": true,
@@ -45,6 +46,7 @@
     "@angular/compiler-cli": "^21.2.0",
     "@angular/platform-browser-dynamic": "^21.2.0",
     "@types/jest": "^30.0.0",
+    "@types/unbzip2-stream": "^1.4.3",
     "angular-eslint": "^21.0.0",
     "eslint": "^9.0.0",
     "eslint-config-prettier": "^10.1.5",
@@ -57,7 +59,10 @@
     "prettier": "^3.6.2",
     "prettier-eslint": "^16.4.2",
     "prettier-plugin-css-order": "^2.1.2",
+    "tar": "^8.1.9",
+    "tsx": "^4.23.16",
     "typescript": "~5.9.2",
-    "typescript-eslint": "^8.0.0"
+    "typescript-eslint": "^8.0.0",
+    "unbzip2-stream": "^1.4.3"
   }
 }

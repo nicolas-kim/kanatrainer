@@ -37,12 +37,7 @@
 
   <div class="options-panel__reset-area">
     @if (confirming()) {
-      <p class="options-panel__prompt">
-        {{
-          (variant() === 'words' ? 'options.confirmPromptWords' : 'options.confirmPromptKana')
-            | translate
-        }}
-      </p>
+      <p class="options-panel__prompt">{{ promptKey() | translate }}</p>
       <p-button
         styleClass="options-panel__confirm"
         severity="danger"

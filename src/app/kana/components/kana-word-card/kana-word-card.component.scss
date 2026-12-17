@@ -1,0 +1,130 @@
+@use 'mixins/breakpoints' as *;
+@use 'mixins/meaning-card' as *;
+@use 'mixins/practice-square' as *;
+
+.kana-word-card {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: var(--kat-space-4);
+  margin: 0 auto;
+  max-width: 28rem;
+
+  &__quiz {
+    display: flex;
+    flex-direction: column;
+    gap: var(--kat-space-4);
+  }
+
+  &__stats {
+    display: flex;
+    justify-content: space-between;
+    margin: 0;
+
+    dt {
+      color: var(--kat-color-muted);
+      font-size: var(--kat-text-sm);
+    }
+
+    dd {
+      margin: 0;
+      font-weight: 700;
+      font-size: var(--kat-text-lg);
+      font-variant-numeric: tabular-nums;
+    }
+  }
+
+  &__stat {
+    display: flex;
+    align-items: baseline;
+    gap: var(--kat-space-2);
+  }
+
+  // A strip as tall as the biggest squares (a two-kana word), whatever the word: the field
+  // below never moves.
+  &__sheet {
+    container-type: inline-size;
+    border: 1px solid var(--kat-color-guide);
+    border-radius: var(--kat-radius-sheet);
+    background-color: var(--kat-color-sheet);
+    padding: var(--kat-space-6) var(--kat-space-4);
+  }
+
+  // The word on one row, one practice square per kana: at most 7rem, and narrow enough for
+  // the whole word to fit the width.
+  &__cells {
+    --cell: min(7rem, 100cqi / var(--count, 2));
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 0 auto;
+    width: calc(var(--count, 2) * var(--cell) + 1px); // 1px: no overflow from rounding
+    height: min(7rem, 50cqi);
+    line-height: 1;
+  }
+
+  // Neighbours share one frame line: the outlines overlap on the common edge.
+  &__cell {
+    @include practice-guides($dash: 0.35rem);
+
+    display: grid;
+    place-items: center;
+    outline: 1.5px solid var(--kat-color-guide);
+    outline-offset: -0.75px;
+    width: var(--cell);
+    height: var(--cell);
+    font-size: calc(var(--cell) * 0.72);
+  }
+
+  &__answer {
+    display: flex;
+    gap: var(--kat-space-2);
+  }
+
+  // A one-row textarea (see answer-field.util), so no resize grip and no scrollbar.
+  &__input {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    resize: none;
+    font-size: var(--kat-text-lg);
+    text-align: center;
+  }
+
+  &__empty {
+    margin: 0;
+    color: var(--kat-color-muted);
+    text-align: center;
+  }
+
+  // Side by side: the card fills the row so the quiz block can stay pinned, and the
+  // meaning card becomes a pop-in beside it, over the top of the right column.
+  @include from-laptop-l {
+    height: 100%;
+
+    &__quiz {
+      position: sticky;
+      top: var(--kat-space-8);
+      z-index: 1;
+    }
+
+    &__meaning-slot {
+      @include meaning-popin-slot;
+    }
+  }
+
+  // Narrow screens: a one-line card under the answer field, so the word, the field and the
+  // card all fit above the on-screen keyboard.
+  @include below-laptop-l {
+    // When the focused field is scrolled into view above the keyboard, bring the card too
+    // (room for two lines: long words wrap).
+    &__input {
+      scroll-margin-bottom: calc(var(--kat-space-4) + 4.5rem);
+    }
+
+    &__meaning-slot {
+      min-height: 3rem;
+    }
+  }
+}

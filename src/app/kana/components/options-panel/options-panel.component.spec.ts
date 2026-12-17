@@ -3,16 +3,18 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { provideTranslateService } from '@ngx-translate/core';
 
 import { KanaFont } from 'app/kana/enums/kana-font.enum';
+import { KanjiStatsService } from 'app/kana/services/kanji-stats.service';
 import { SettingsService } from 'app/kana/services/settings.service';
 import { SrsStatsService } from 'app/kana/services/srs-stats.service';
-import { WordStatsService } from 'app/kana/services/word-stats.service';
+import { KanaWordStatsService } from 'app/kana/services/kana-word-stats.service';
 import { OptionsPanelComponent } from './options-panel.component';
 
 describe('OptionsPanelComponent', () => {
   let fixture: ComponentFixture<OptionsPanelComponent>;
   let settings: { font: unknown; showHint: unknown; setFont: jest.Mock; toggleHint: jest.Mock };
   let stats: { reset: jest.Mock };
-  let wordStats: { reset: jest.Mock };
+  let kanaWordStats: { reset: jest.Mock };
+  let kanjiStats: { reset: jest.Mock };
 
   const el = (): HTMLElement => fixture.nativeElement as HTMLElement;
   const q = (sel: string): HTMLElement | null => el().querySelector(sel);
@@ -29,14 +31,16 @@ describe('OptionsPanelComponent', () => {
       toggleHint: jest.fn(),
     };
     stats = { reset: jest.fn() };
-    wordStats = { reset: jest.fn() };
+    kanaWordStats = { reset: jest.fn() };
+    kanjiStats = { reset: jest.fn() };
     TestBed.configureTestingModule({
       imports: [OptionsPanelComponent],
       providers: [
         provideTranslateService(),
         { provide: SettingsService, useValue: settings },
         { provide: SrsStatsService, useValue: stats },
-        { provide: WordStatsService, useValue: wordStats },
+        { provide: KanaWordStatsService, useValue: kanaWordStats },
+        { provide: KanjiStatsService, useValue: kanjiStats },
       ],
     });
     fixture = TestBed.createComponent(OptionsPanelComponent);
@@ -126,28 +130,49 @@ describe('OptionsPanelComponent', () => {
     expect(q('.options-panel__reset')).not.toBeNull();
   });
 
-  describe('words variant', () => {
+  describe('kana-words variant', () => {
     beforeEach(() => {
-      fixture.componentRef.setInput('variant', 'words');
+      fixture.componentRef.setInput('variant', 'kana-words');
       fixture.detectChanges();
     });
 
-    it('words variant hides the hint toggle', () => {
+    it('kana-words variant hides the hint toggle', () => {
       expect(q('.options-panel__hint')).toBeNull();
     });
 
-    it('words variant shows the words reset prompt', () => {
+    it('kana-words variant shows the kana words reset prompt', () => {
       click('.options-panel__reset');
 
-      expect(q('.options-panel__prompt')?.textContent).toContain('options.confirmPromptWords');
+      expect(q('.options-panel__prompt')?.textContent).toContain('options.confirmPromptKanaWords');
     });
 
-    it('words variant resets word stats only', () => {
+    it('kana-words variant resets kana word stats only', () => {
       click('.options-panel__reset');
       click('.options-panel__confirm');
 
-      expect(wordStats.reset).toHaveBeenCalledTimes(1);
+      expect(kanaWordStats.reset).toHaveBeenCalledTimes(1);
       expect(stats.reset).not.toHaveBeenCalled();
+    });
+  });
+
+  describe('kanji variant', () => {
+    beforeEach(() => {
+      fixture.componentRef.setInput('variant', 'kanji');
+      fixture.detectChanges();
+    });
+
+    it('hides the hint toggle', () => {
+      expect(q('.options-panel__hint')).toBeNull();
+    });
+
+    it('kanji variant resets kanji stats', () => {
+      click('.options-panel__reset');
+      expect(q('.options-panel__prompt')?.textContent).toContain('options.confirmPromptKanji');
+      click('.options-panel__confirm');
+
+      expect(kanjiStats.reset).toHaveBeenCalledTimes(1);
+      expect(stats.reset).not.toHaveBeenCalled();
+      expect(kanaWordStats.reset).not.toHaveBeenCalled();
     });
   });
 });

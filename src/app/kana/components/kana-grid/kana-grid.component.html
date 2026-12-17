@@ -23,18 +23,16 @@
           [ariaLabel]="'grid.noneLabel' | translate: { script: scriptName }"
           (onClick)="selection.setRows(section.script, false)"
         />
-        @if (section.script !== Script.Kanji) {
-          <p-button
-            styleClass="kana-grid__chart"
-            severity="secondary"
-            variant="text"
-            size="small"
-            icon="pi pi-table"
-            [label]="'chart.open' | translate"
-            [ariaLabel]="'chart.openLabel' | translate: { script: scriptName }"
-            (onClick)="openChart(section.script, $event)"
-          />
-        }
+        <p-button
+          styleClass="kana-grid__chart"
+          severity="secondary"
+          variant="text"
+          size="small"
+          icon="pi pi-table"
+          [label]="'chart.open' | translate"
+          [ariaLabel]="'chart.openLabel' | translate: { script: scriptName }"
+          (onClick)="openChart(section.script, $event)"
+        />
       </div>
     </div>
     <div class="kana-grid__rows">
