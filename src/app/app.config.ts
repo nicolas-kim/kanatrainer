@@ -5,9 +5,11 @@ import {
   LOCALE_ID,
   provideAppInitializer,
   provideBrowserGlobalErrorListeners,
+  isDevMode,
   provideZoneChangeDetection,
 } from '@angular/core';
 import { provideRouter, TitleStrategy } from '@angular/router';
+import { provideServiceWorker } from '@angular/service-worker';
 import { provideTranslateService, TranslateLoader } from '@ngx-translate/core';
 import { TranslateHttpLoader } from '@ngx-translate/http-loader';
 import { provideScrollbarOptions } from 'ngx-scrollbar';
@@ -51,5 +53,11 @@ export const appConfig: ApplicationConfig = {
       provide: LOCALE_ID,
       useValue: 'en-US',
     },
+    // Offline use and install: caches the app and, once opened, the fonts and kanji data.
+    // A new version is fetched in the background and used from the next visit.
+    provideServiceWorker('ngsw-worker.js', {
+      enabled: !isDevMode(),
+      registrationStrategy: 'registerWhenStable:30000',
+    }),
   ],
 };

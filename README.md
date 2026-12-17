@@ -81,6 +81,17 @@ dark colour scheme, and so does the favicon.
 
 Everything persists in `localStorage`. There is no backend and no account.
 
+### Install and offline
+
+- **Installable**: the site has a web app manifest and icons, so browsers offer to install it
+  (Add to Home Screen on phones), and it opens in its own window.
+- **Offline**: a service worker caches the app on the first visit. The other typefaces and the
+  kanji data of each JLPT level are cached the first time they are used, so the pages and lessons
+  you have opened once keep working without a connection. A new version downloads in the
+  background and is used from the next visit.
+- **Link previews**: a page description and an Open Graph image (`public/og-image.png`), so a
+  shared link shows a card instead of a bare title.
+
 ## Getting started
 
 ```bash
@@ -95,6 +106,10 @@ npm run kanji:generate  # rebuild the kanji data (see Data)
 Every push to `main` runs the tests, builds the app and deploys it to GitHub Pages
 (`.github/workflows/deploy.yml`). The build uses the repository name as its base href, and a
 copy of `index.html` served as `404.html` lets deep links such as `/kana-words` load.
+
+The service worker (`ngsw-config.json`) is only in production builds: `npm start` runs without
+it. To try offline use locally, serve `dist/kanatrainer/browser` with any static server after
+`npm run build`. The icons and the preview image in `public/` were drawn from `favicon.svg`.
 
 ## Architecture
 
