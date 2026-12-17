@@ -29,7 +29,8 @@ describe('FlashcardComponent', () => {
   };
 
   const el = (): HTMLElement => fixture.nativeElement as HTMLElement;
-  const input = (): HTMLInputElement => el().querySelector('input') as HTMLInputElement;
+  const input = (): HTMLTextAreaElement =>
+    el().querySelector('.flashcard__input') as HTMLTextAreaElement;
   const type = (value: string, init: InputEventInit = {}): void => {
     input().value = value;
     input().dispatchEvent(new InputEvent('input', init));
@@ -108,6 +109,56 @@ describe('FlashcardComponent', () => {
     expect(quiz.submit).toHaveBeenCalledWith('xx');
     expect(el().querySelector('.flashcard__reveal')?.textContent?.trim()).toBe('ka');
     expect(input().value).toBe('');
+  });
+
+  // Chrome for Android shows its password/payment/address bar above the keyboard on text
+  // inputs, whatever their autocomplete value, but never on a textarea.
+  it('answers in a one-row textarea', () => {
+    expect(input().tagName).toBe('TEXTAREA');
+    expect(input().getAttribute('rows')).toBe('1');
+    expect(input().getAttribute('wrap')).toBe('off');
+    expect(input().getAttribute('enterkeyhint')).toBe('go');
+  });
+
+  it('Enter never adds a line to the answer', () => {
+    input().value = 'xx';
+    const enter = new KeyboardEvent('keydown', { key: 'Enter', cancelable: true });
+    input().dispatchEvent(enter);
+
+    expect(enter.defaultPrevented).toBe(true);
+  });
+
+  it('leaves an Enter that confirms an IME composition to the IME', () => {
+    input().value = 'か';
+    const enter = new KeyboardEvent('keydown', {
+      key: 'Enter',
+      isComposing: true,
+      cancelable: true,
+    });
+    input().dispatchEvent(enter);
+
+    expect(enter.defaultPrevented).toBe(false);
+    expect(quiz.submit).not.toHaveBeenCalled();
+  });
+
+  it.each(['insertLineBreak', 'insertParagraph'])(
+    'submits instead of inserting a line on %s',
+    (inputType) => {
+      input().value = 'xx';
+      const lineBreak = new InputEvent('beforeinput', { inputType, cancelable: true });
+      input().dispatchEvent(lineBreak);
+      fixture.detectChanges();
+
+      expect(lineBreak.defaultPrevented).toBe(true);
+      expect(quiz.submit).toHaveBeenCalledWith('xx');
+      expect(el().querySelector('.flashcard__reveal')?.textContent?.trim()).toBe('ka');
+    },
+  );
+
+  it('drops line breaks that get into the answer, then checks it', () => {
+    type('k\na');
+
+    expect(quiz.submit).toHaveBeenCalledWith('ka');
   });
 
   it('keeps the original char reveal when the question advances on submit', () => {

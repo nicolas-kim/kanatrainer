@@ -16,6 +16,7 @@ import { InputTextModule } from 'primeng/inputtext';
 import { KanaChar } from 'app/kana/models/kana-char.model';
 import { QuizService } from 'app/kana/services/quiz.service';
 import { SettingsService } from 'app/kana/services/settings.service';
+import { dropLineBreaks, isLineBreak } from 'app/kana/utils/answer-field.util';
 import { isComposing } from 'app/kana/utils/ime.util';
 
 const REVEAL_DURATION_MS = 1500;
@@ -34,7 +35,7 @@ export class FlashcardComponent {
   /** The char just missed or skipped, shown with its answer after the card advances. */
   protected readonly revealed = signal<KanaChar | null>(null);
 
-  private readonly answerInput = viewChild<ElementRef<HTMLInputElement>>('answerInput');
+  private readonly answerInput = viewChild<ElementRef<HTMLTextAreaElement>>('answerInput');
   private revealTimer: ReturnType<typeof setTimeout> | undefined;
 
   constructor() {
@@ -54,19 +55,32 @@ export class FlashcardComponent {
     effect(() => this.answerInput()?.nativeElement.focus());
   }
 
-  protected onInput(input: HTMLInputElement, event: Event): void {
+  protected onInput(input: HTMLTextAreaElement, event: Event): void {
     if (isComposing(event)) {
       return;
     }
+    dropLineBreaks(input);
     if (this.quiz.isFinalAnswer(input.value)) {
       this.quiz.submit(input.value);
       input.value = '';
     }
   }
 
-  protected onEnter(input: HTMLInputElement, event: Event): void {
+  /** The keyboard's action key can insert a line without a keydown Enter (Android). */
+  protected onBeforeInput(input: HTMLTextAreaElement, event: Event): void {
+    if (isLineBreak(event)) {
+      this.onEnter(input, event);
+    }
+  }
+
+  protected onEnter(input: HTMLTextAreaElement, event: Event): void {
+    // The Enter that confirms an IME composition belongs to the IME.
+    if (isComposing(event)) {
+      return;
+    }
+    event.preventDefault();
     const value = input.value;
-    if (isComposing(event) || value.trim() === '') {
+    if (value.trim() === '') {
       return;
     }
     const answered = this.quiz.current()?.char;

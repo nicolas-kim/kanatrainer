@@ -59,9 +59,12 @@
     gap: var(--kat-space-2);
   }
 
+  // A one-row textarea (see answer-field.util), so no resize grip and no scrollbar.
   &__input {
     flex: 1;
     min-width: 0;
+    overflow: hidden;
+    resize: none;
     font-size: var(--kat-text-lg);
     text-align: center;
   }

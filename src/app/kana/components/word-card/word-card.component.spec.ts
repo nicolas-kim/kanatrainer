@@ -38,7 +38,8 @@ describe('WordCardComponent', () => {
   };
 
   const el = (): HTMLElement => fixture.nativeElement as HTMLElement;
-  const input = (): HTMLInputElement => el().querySelector('input') as HTMLInputElement;
+  const input = (): HTMLTextAreaElement =>
+    el().querySelector('.word-card__input') as HTMLTextAreaElement;
 
   beforeEach(() => {
     current = signal<Word | null>(NEKO);
@@ -88,6 +89,58 @@ describe('WordCardComponent', () => {
 
     expect(quiz.submit).toHaveBeenCalledWith('xx');
     expect(input().value).toBe('');
+  });
+
+  // Chrome for Android shows its password/payment/address bar above the keyboard on text
+  // inputs, whatever their autocomplete value, but never on a textarea.
+  it('answers in a one-row textarea', () => {
+    expect(input().tagName).toBe('TEXTAREA');
+    expect(input().getAttribute('rows')).toBe('1');
+    expect(input().getAttribute('wrap')).toBe('off');
+    expect(input().getAttribute('enterkeyhint')).toBe('go');
+  });
+
+  it('Enter never adds a line to the answer', () => {
+    input().value = 'xx';
+    const enter = new KeyboardEvent('keydown', { key: 'Enter', cancelable: true });
+    input().dispatchEvent(enter);
+
+    expect(enter.defaultPrevented).toBe(true);
+  });
+
+  it('leaves an Enter that confirms an IME composition to the IME', () => {
+    input().value = 'ねこ';
+    const enter = new KeyboardEvent('keydown', {
+      key: 'Enter',
+      isComposing: true,
+      cancelable: true,
+    });
+    input().dispatchEvent(enter);
+
+    expect(enter.defaultPrevented).toBe(false);
+    expect(quiz.submit).not.toHaveBeenCalled();
+  });
+
+  it.each(['insertLineBreak', 'insertParagraph'])(
+    'submits instead of inserting a line on %s',
+    (inputType) => {
+      input().value = 'xx';
+      const lineBreak = new InputEvent('beforeinput', { inputType, cancelable: true });
+      input().dispatchEvent(lineBreak);
+      fixture.detectChanges();
+
+      expect(lineBreak.defaultPrevented).toBe(true);
+      expect(quiz.submit).toHaveBeenCalledWith('xx');
+      expect(input().value).toBe('');
+    },
+  );
+
+  it('drops line breaks that get into the answer, then checks it', () => {
+    input().value = 'ne\r\nko';
+    input().dispatchEvent(new InputEvent('input'));
+    fixture.detectChanges();
+
+    expect(quiz.submit).toHaveBeenCalledWith('neko');
   });
 
   it('shows the last word with meaning and kanji', () => {
@@ -175,6 +228,6 @@ describe('WordCardComponent', () => {
     fixture.detectChanges();
 
     expect(el().querySelector('.word-card__empty')).not.toBeNull();
-    expect(el().querySelector('input')).toBeNull();
+    expect(input()).toBeNull();
   });
 });

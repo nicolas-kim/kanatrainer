@@ -15,6 +15,7 @@ import { InputTextModule } from 'primeng/inputtext';
 
 import { SettingsService } from 'app/kana/services/settings.service';
 import { WordQuizService } from 'app/kana/services/word-quiz.service';
+import { dropLineBreaks, isLineBreak } from 'app/kana/utils/answer-field.util';
 import { isComposing } from 'app/kana/utils/ime.util';
 
 @Component({
@@ -28,7 +29,7 @@ export class WordCardComponent {
   protected readonly quiz = inject(WordQuizService);
   protected readonly settings = inject(SettingsService);
 
-  private readonly answerInput = viewChild<ElementRef<HTMLInputElement>>('answerInput');
+  private readonly answerInput = viewChild<ElementRef<HTMLTextAreaElement>>('answerInput');
 
   // The answer whose card was closed; the next answer is a new object, so its card shows again.
   private readonly dismissed = signal<ReturnType<WordQuizService['last']>>(null);
@@ -52,18 +53,31 @@ export class WordCardComponent {
     effect(() => this.answerInput()?.nativeElement.focus());
   }
 
-  protected onInput(input: HTMLInputElement, event: Event): void {
+  protected onInput(input: HTMLTextAreaElement, event: Event): void {
     if (isComposing(event)) {
       return;
     }
+    dropLineBreaks(input);
     if (this.quiz.isFinalAnswer(input.value)) {
       this.quiz.submit(input.value);
       input.value = '';
     }
   }
 
-  protected onEnter(input: HTMLInputElement, event: Event): void {
-    if (isComposing(event) || input.value.trim() === '') {
+  /** The keyboard's action key can insert a line without a keydown Enter (Android). */
+  protected onBeforeInput(input: HTMLTextAreaElement, event: Event): void {
+    if (isLineBreak(event)) {
+      this.onEnter(input, event);
+    }
+  }
+
+  protected onEnter(input: HTMLTextAreaElement, event: Event): void {
+    // The Enter that confirms an IME composition belongs to the IME.
+    if (isComposing(event)) {
+      return;
+    }
+    event.preventDefault();
+    if (input.value.trim() === '') {
       return;
     }
     this.quiz.submit(input.value);

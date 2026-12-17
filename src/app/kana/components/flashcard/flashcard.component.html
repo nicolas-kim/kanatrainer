@@ -34,11 +34,14 @@
     }
 
     <div class="flashcard__answer">
-      <input
+      <!-- A one-row textarea: Chrome for Android puts no autofill bar above the keyboard. -->
+      <textarea
         #answerInput
         pInputText
         class="flashcard__input"
-        type="text"
+        rows="1"
+        wrap="off"
+        enterkeyhint="go"
         autocomplete="off"
         autocapitalize="off"
         spellcheck="false"
@@ -46,8 +49,9 @@
         [placeholder]="'flashcard.inputPlaceholder' | translate"
         (input)="onInput(answerInput, $event)"
         (compositionend)="onInput(answerInput, $event)"
+        (beforeinput)="onBeforeInput(answerInput, $event)"
         (keydown.enter)="onEnter(answerInput, $event)"
-      />
+      ></textarea>
       <p-button
         styleClass="flashcard__skip"
         severity="secondary"
