@@ -13,7 +13,7 @@ class BlankComponent {}
 
 const TRANSLATIONS: TranslationObject = {
   title: 'Kana Trainer',
-  trainer: { title: 'Trainer' },
+  kana: { title: 'Kana' },
   kanji: { title: 'Kanji' },
 };
 
@@ -40,7 +40,7 @@ describe('CustomTitleStrategy', () => {
     TestBed.configureTestingModule({
       providers: [
         provideRouter([
-          { path: 'trainer', component: BlankComponent, title: 'trainer.title' },
+          { path: 'kana', component: BlankComponent, title: 'kana.title' },
           { path: 'kanji', component: BlankComponent, title: 'kanji.title' },
           { path: 'missing', component: BlankComponent, title: 'nope.title' },
           { path: 'untitled', component: BlankComponent },
@@ -58,18 +58,18 @@ describe('CustomTitleStrategy', () => {
   });
 
   it('resolves the page title once translations finish loading after navigation', async () => {
-    await harness.navigateByUrl('/trainer');
+    await harness.navigateByUrl('/kana');
 
-    expect(title.getTitle()).not.toContain('trainer.title');
+    expect(title.getTitle()).not.toContain('kana.title');
 
     loader.resolve();
 
-    expect(title.getTitle()).toBe('Trainer | Kana Trainer');
+    expect(title.getTitle()).toBe('Kana | Kana Trainer');
   });
 
   it('lets a later navigation supersede a pending title', async () => {
     const setTitle = jest.spyOn(title, 'setTitle');
-    await harness.navigateByUrl('/trainer');
+    await harness.navigateByUrl('/kana');
     await harness.navigateByUrl('/kanji');
 
     loader.resolve();

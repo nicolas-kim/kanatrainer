@@ -12,7 +12,7 @@ describe('AppComponent', () => {
       imports: [AppComponent],
       providers: [
         provideRouter([
-          { path: 'trainer', children: [] },
+          { path: 'kana', children: [] },
           { path: 'words', children: [] },
         ]),
         provideTranslateService(),
@@ -51,7 +51,7 @@ describe('AppComponent', () => {
     const compiled = fixture.nativeElement as HTMLElement;
     const links = Array.from(compiled.querySelectorAll<HTMLAnchorElement>('nav a'));
 
-    expect(links.map((a) => a.getAttribute('href'))).toEqual(['/trainer', '/words']);
+    expect(links.map((a) => a.getAttribute('href'))).toEqual(['/kana', '/words']);
 
     await TestBed.inject(Router).navigateByUrl('/words');
     fixture.detectChanges();

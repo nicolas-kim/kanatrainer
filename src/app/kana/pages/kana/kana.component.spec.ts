@@ -5,18 +5,18 @@ import { FlashcardComponent } from 'app/kana/components/flashcard/flashcard.comp
 import { KanaGridComponent } from 'app/kana/components/kana-grid/kana-grid.component';
 import { OptionsPanelComponent } from 'app/kana/components/options-panel/options-panel.component';
 import { StatsViewComponent } from 'app/kana/components/stats-view/stats-view.component';
-import { TrainerComponent } from './trainer.component';
+import { KanaComponent } from './kana.component';
 
-describe('TrainerComponent', () => {
-  let fixture: ComponentFixture<TrainerComponent>;
+describe('KanaComponent', () => {
+  let fixture: ComponentFixture<KanaComponent>;
 
   beforeEach(() => {
     localStorage.clear();
     TestBed.configureTestingModule({
-      imports: [TrainerComponent],
+      imports: [KanaComponent],
       providers: [provideTranslateService()],
     });
-    fixture = TestBed.createComponent(TrainerComponent);
+    fixture = TestBed.createComponent(KanaComponent);
     fixture.detectChanges();
   });
 

@@ -1,6 +1,6 @@
 @use 'mixins/breakpoints' as *;
 
-.trainer {
+.kana {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: var(--kat-space-8);

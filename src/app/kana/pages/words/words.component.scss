@@ -26,7 +26,7 @@
     padding-top: var(--kat-space-8);
 
     // The card fills the row so its sticky quiz block (see word-card) has the whole
-    // row height to move in, as the trainer card does with its taller panels.
+    // row height to move in, as the kana card does with its taller panels.
     &__card {
       align-self: stretch;
     }

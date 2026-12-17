@@ -14,12 +14,12 @@ describe('kanjiDisabledGuard', () => {
     return TestBed.runInInjectionContext(() => kanjiDisabledGuard({} as never, {} as never));
   };
 
-  it('redirects to the trainer when the kanji flag is off', () => {
+  it('redirects to the kana page when the kanji flag is off', () => {
     const result = run(false);
 
     expect(result).toBeInstanceOf(UrlTree);
     expect(TestBed.inject(Router).serializeUrl(result as UrlTree)).toBe(
-      ROUTES[RouteEnum.Trainer].fullPath,
+      ROUTES[RouteEnum.Kana].fullPath,
     );
   });
 

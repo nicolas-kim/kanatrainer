@@ -1,8 +1,5 @@
 {
   "title": "Kana Trainer",
-  "trainer": {
-    "title": "Trainer"
-  },
   "words": {
     "title": "Words",
     "emptyState": "Pick at least one level to start practicing.",
@@ -46,6 +43,7 @@
     "shippori-antique": "Antique"
   },
   "kana": {
+    "title": "Kana",
     "rows": {
       "vowel": "Vowels",
       "k": "K row",

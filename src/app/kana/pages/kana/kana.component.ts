@@ -6,10 +6,10 @@ import { OptionsPanelComponent } from 'app/kana/components/options-panel/options
 import { StatsViewComponent } from 'app/kana/components/stats-view/stats-view.component';
 
 @Component({
-  selector: 'kat-trainer',
+  selector: 'kat-kana',
   imports: [FlashcardComponent, KanaGridComponent, OptionsPanelComponent, StatsViewComponent],
-  templateUrl: './trainer.component.html',
-  styleUrl: './trainer.component.scss',
+  templateUrl: './kana.component.html',
+  styleUrl: './kana.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class TrainerComponent {}
+export class KanaComponent {}

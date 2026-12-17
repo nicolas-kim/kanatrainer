@@ -1,6 +1,6 @@
 export enum RouteEnum {
   Default,
-  Trainer,
+  Kana,
   Kanji,
   Words,
 }

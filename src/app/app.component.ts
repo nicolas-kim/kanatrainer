@@ -13,6 +13,6 @@ import { RouteEnum } from 'app/@shared/enums/route.enum';
   styleUrl: './app.component.scss',
 })
 export class AppComponent {
-  protected readonly trainerPath = ROUTES[RouteEnum.Trainer].fullPath;
+  protected readonly kanaPath = ROUTES[RouteEnum.Kana].fullPath;
   protected readonly wordsPath = ROUTES[RouteEnum.Words].fullPath;
 }

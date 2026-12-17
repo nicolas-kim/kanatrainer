@@ -7,4 +7,4 @@ import { FEATURE_FLAGS_TOKEN } from 'app/kana/constants/feature-flags.constant';
 
 export const kanjiDisabledGuard: CanActivateFn = () =>
   inject(FEATURE_FLAGS_TOKEN).kanji ||
-  inject(Router).createUrlTree([ROUTES[RouteEnum.Trainer].fullPath]);
+  inject(Router).createUrlTree([ROUTES[RouteEnum.Kana].fullPath]);
