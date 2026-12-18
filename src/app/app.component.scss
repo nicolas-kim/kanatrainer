@@ -8,6 +8,9 @@
 }
 
 .app-scroll {
+  // Outermost area: a swipe stops here, so the phone's pull-to-refresh stays off.
+  --scrollbar-mobile-overscroll-behavior: none;
+
   height: 100%;
 }
 

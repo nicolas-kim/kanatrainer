@@ -30,3 +30,10 @@ $_base: (
     );
   }
 }
+
+// On phones ngx-scrollbar defaults every scroll area to `overscroll-behavior: none`, so a swipe
+// that starts on an inner area (a sideways table, a card) never reaches the page around it.
+// Set on each area itself, not inherited: the outermost ones (page, popup) set `none` back.
+ng-scrollbar {
+  --scrollbar-mobile-overscroll-behavior: auto;
+}

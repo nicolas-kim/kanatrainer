@@ -11,7 +11,9 @@ export const DIALOG_PRESET: DialogDesignTokens = {
       padding: 0;
     }
 
+    /* Outermost area of the popup: a swipe stops here, so the page behind does not scroll. */
     .p-dialog.kat-dialog-scrollbar .p-dialog-content > ng-scrollbar {
+      --scrollbar-mobile-overscroll-behavior: none;
       flex: 1 1 auto;
       min-height: 0;
     }
