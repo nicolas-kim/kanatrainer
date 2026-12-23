@@ -17,6 +17,7 @@ import { KanjiEntryData } from 'app/kana/models/kanji-data.model';
 import { KanjiQuestion } from 'app/kana/models/kanji-question.model';
 import { KanjiDataService } from 'app/kana/services/kanji-data.service';
 import { SettingsService } from 'app/kana/services/settings.service';
+import { SentenceRun, sentenceRuns } from 'app/kana/utils/sentence-runs.util';
 
 // The kanji.credit string must keep all four placeholders (jaId, jaAuthor, enId, enAuthor).
 // Private-use markers stand in for the linked ids and authors while the credit line is translated.
@@ -30,26 +31,6 @@ export interface KanjiResult {
 const TATOEBA = 'https://tatoeba.org/en/sentences/show/';
 
 let nextId = 0;
-
-/** Characters a line must not start with (closing punctuation, small kana, long vowel mark). */
-const NO_LINE_START =
-  /[、。，．,.・：；:;？！?!）」』】〕〉》］｝)\]}ーぁぃぅぇぉっゃゅょゎゕゖァィゥェォッャュョヮヵヶ々ゝゞヽヾ…‥〜～]/u;
-
-/**
- * A stretch of the sentence; rt is the furigana of a kanji part. breakBefore marks where the line
- * may wrap: each part is its own element, and Chrome finds no break between them on its own.
- */
-interface SentencePart {
-  text: string;
-  rt?: string;
-  breakBefore: boolean;
-}
-
-/** Consecutive parts that are all, or all not, the target. */
-interface SentenceRun {
-  target: boolean;
-  parts: SentencePart[];
-}
 
 @Component({
   selector: 'kat-kanji-meaning',
@@ -87,32 +68,7 @@ export class KanjiMeaningComponent {
    */
   protected readonly sentence = computed<SentenceRun[]>(() => {
     const { text, target, readings, furigana } = this.result().question;
-    const spans = furigana ?? [[target[0], target[1], readings[0]]];
-    const runs: SentenceRun[] = [];
-    let at = 0;
-    const push = (end: number, rt?: string): void => {
-      if (end <= at) return;
-      const isTarget = at >= target[0] && end <= target[1];
-      let run = runs.at(-1);
-      if (run?.target !== isTarget) {
-        run = { target: isTarget, parts: [] };
-        runs.push(run);
-      }
-      const breakBefore = at > 0 && !NO_LINE_START.test(text[at]);
-      run.parts.push({ text: text.slice(at, end), breakBefore, ...(rt && { rt }) });
-      at = end;
-    };
-    // plain text may cross the target's edges, so it is cut there
-    const plainUntil = (end: number): void => {
-      for (const edge of target) if (edge > at && edge < end) push(edge);
-      push(end);
-    };
-    for (const [start, end, rt] of spans) {
-      plainUntil(start);
-      push(end, rt);
-    }
-    plainUntil(text.length);
-    return runs;
+    return sentenceRuns(text, target, furigana ?? [[target[0], target[1], readings[0]]]);
   });
 
   /** The sentence in kana (each kanji replaced by its furigana), so speech uses the taught reading. */

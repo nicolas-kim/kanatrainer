@@ -46,6 +46,7 @@ describe('KanjiCardComponent', () => {
   let activeLevels: ReturnType<typeof signal<JlptLevel[]>>;
   let indexStatus: ReturnType<typeof signal<LevelStatus>>;
   let statuses: ReturnType<typeof signal<Partial<Record<JlptLevel, LevelStatus>>>>;
+  let kanjiFurigana: ReturnType<typeof signal<boolean>>;
 
   const el = (): HTMLElement => fixture.nativeElement as HTMLElement;
   const input = (): HTMLTextAreaElement =>
@@ -62,6 +63,7 @@ describe('KanjiCardComponent', () => {
     activeLevels = signal<JlptLevel[]>([5]);
     indexStatus = signal<LevelStatus>('ready');
     statuses = signal<Partial<Record<JlptLevel, LevelStatus>>>({ 5: 'ready' });
+    kanjiFurigana = signal(true);
     TestBed.configureTestingModule({
       imports: [KanjiCardComponent],
       providers: [
@@ -79,7 +81,10 @@ describe('KanjiCardComponent', () => {
             levelStatus: (level: JlptLevel) => statuses()[level] ?? 'idle',
           },
         },
-        { provide: SettingsService, useValue: { font: signal(KanaFont.NotoSerif) } },
+        {
+          provide: SettingsService,
+          useValue: { font: signal(KanaFont.NotoSerif), kanjiFurigana },
+        },
       ],
     });
     fixture = TestBed.createComponent(KanjiCardComponent);
@@ -93,6 +98,69 @@ describe('KanjiCardComponent', () => {
     expect(el().querySelector('.kanji-card__text')?.textContent?.trim()).toBe('今日は雨です。');
     expect(el().querySelector('.kanji-card__text')?.classList).toContain('kanji-fallback');
     expect(el().querySelector('.kanji-card__sheet--alone')).toBeNull();
+  });
+
+  describe('furigana on the other kanji', () => {
+    // 雨 and 日 lie outside the target 朝, which has furigana of its own.
+    const WITH_FURIGANA = {
+      ...SENTENCE,
+      id: '朝:2',
+      kanji: '朝',
+      text: '雨の朝は日が',
+      target: [2, 3],
+      readings: ['あさ'],
+      furigana: [
+        [0, 1, 'あめ'],
+        [2, 3, 'あさ'],
+        [4, 5, 'ひ'],
+      ],
+    } as unknown as KanjiQuestion;
+
+    const rubies = (): string[] =>
+      Array.from(el().querySelectorAll('.kanji-card__text ruby')).map(
+        (r) => `${r.firstChild?.textContent}:${r.querySelector('rt')?.textContent}`,
+      );
+
+    beforeEach(() => {
+      current.set(WITH_FURIGANA);
+      fixture.detectChanges();
+    });
+
+    it('reads the kanji outside the target, never the target', () => {
+      expect(rubies()).toEqual(['雨:あめ', '日:ひ']);
+      expect(el().querySelector('u.kanji-card__target ruby')).toBeNull();
+      expect(el().querySelector('u.kanji-card__target')?.textContent).toBe('朝');
+    });
+
+    it('keeps the sentence text whole', () => {
+      const text = el().querySelector('.kanji-card__text') as HTMLElement;
+      text.querySelectorAll('rt').forEach((rt) => rt.remove());
+
+      expect(text.textContent?.replace(/\s/g, '')).toBe('雨の朝は日が');
+    });
+
+    it('leaves bare a kanji the target also has', () => {
+      current.set({
+        ...WITH_FURIGANA,
+        text: '朝日の朝',
+        target: [3, 4],
+        furigana: [
+          [0, 2, 'あさひ'],
+          [3, 4, 'あさ'],
+        ],
+      } as unknown as KanjiQuestion);
+      fixture.detectChanges();
+
+      expect(rubies()).toEqual([]);
+    });
+
+    it('shows no furigana with the setting off', () => {
+      kanjiFurigana.set(false);
+      fixture.detectChanges();
+
+      expect(rubies()).toEqual([]);
+      expect(el().querySelector('.kanji-card__sheet--furigana')).toBeNull();
+    });
   });
 
   it('shows a lone kanji without a sentence', () => {
@@ -133,6 +201,32 @@ describe('KanjiCardComponent', () => {
     (el().querySelector('.kanji-card__skip') as HTMLElement).click();
 
     expect(quiz.skip).toHaveBeenCalled();
+  });
+
+  it('skips on Enter in an empty field', () => {
+    input().value = '  ';
+    const enter = new KeyboardEvent('keydown', { key: 'Enter', cancelable: true });
+    input().dispatchEvent(enter);
+
+    expect(enter.defaultPrevented).toBe(true);
+    expect(quiz.skip).toHaveBeenCalledTimes(1);
+    expect(quiz.submit).not.toHaveBeenCalled();
+  });
+
+  it('does not skip on a held Enter', () => {
+    input().dispatchEvent(
+      new KeyboardEvent('keydown', { key: 'Enter', cancelable: true, repeat: true }),
+    );
+
+    expect(quiz.skip).not.toHaveBeenCalled();
+  });
+
+  it('does not skip on Enter that confirms an IME composition', () => {
+    input().dispatchEvent(
+      new KeyboardEvent('keydown', { key: 'Enter', cancelable: true, isComposing: true }),
+    );
+
+    expect(quiz.skip).not.toHaveBeenCalled();
   });
 
   it('shows the prompt for the kind of question', () => {

@@ -11,7 +11,14 @@ import { OptionsPanelComponent } from './options-panel.component';
 
 describe('OptionsPanelComponent', () => {
   let fixture: ComponentFixture<OptionsPanelComponent>;
-  let settings: { font: unknown; showHint: unknown; setFont: jest.Mock; toggleHint: jest.Mock };
+  let settings: {
+    font: unknown;
+    showHint: unknown;
+    kanjiFurigana: unknown;
+    setFont: jest.Mock;
+    toggleHint: jest.Mock;
+    toggleKanjiFurigana: jest.Mock;
+  };
   let stats: { reset: jest.Mock };
   let kanaWordStats: { reset: jest.Mock };
   let kanjiStats: { reset: jest.Mock };
@@ -27,8 +34,10 @@ describe('OptionsPanelComponent', () => {
     settings = {
       font: signal(KanaFont.NotoSans),
       showHint: signal(false),
+      kanjiFurigana: signal(true),
       setFont: jest.fn(),
       toggleHint: jest.fn(),
+      toggleKanjiFurigana: jest.fn(),
     };
     stats = { reset: jest.fn() };
     kanaWordStats = { reset: jest.fn() };
@@ -140,6 +149,10 @@ describe('OptionsPanelComponent', () => {
       expect(q('.options-panel__hint')).toBeNull();
     });
 
+    it('kana-words variant hides the furigana toggle', () => {
+      expect(q('.options-panel__furigana')).toBeNull();
+    });
+
     it('kana-words variant shows the kana words reset prompt', () => {
       click('.options-panel__reset');
 
@@ -163,6 +176,12 @@ describe('OptionsPanelComponent', () => {
 
     it('hides the hint toggle', () => {
       expect(q('.options-panel__hint')).toBeNull();
+    });
+
+    it('calls toggleKanjiFurigana when the furigana toggle is clicked', () => {
+      click('.options-panel__furigana p-togglebutton');
+
+      expect(settings.toggleKanjiFurigana).toHaveBeenCalled();
     });
 
     it('kanji variant resets kanji stats', () => {

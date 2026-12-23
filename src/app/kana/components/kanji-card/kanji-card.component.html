@@ -15,14 +15,45 @@
       <p class="kanji-card__prompt">
         {{ (question.kind === 'alone' ? 'kanji.promptAlone' : 'kanji.prompt') | translate }}
       </p>
-      <div class="kanji-card__sheet" [class.kanji-card__sheet--alone]="question.kind === 'alone'">
+      <div
+        class="kanji-card__sheet"
+        [class.kanji-card__sheet--alone]="question.kind === 'alone'"
+        [class.kanji-card__sheet--furigana]="settings.kanjiFurigana()"
+      >
         @if (question.kind === 'alone') {
           <span class="kanji-card__alone kanji-fallback" lang="ja">{{ question.text }}</span>
-        } @else if (parts(); as p) {
+        } @else if (sentence(); as runs) {
           <p class="kanji-card__text kanji-fallback" lang="ja">
-            {{ p.before }}<u class="kanji-card__target">{{ p.target }}</u
-            >{{ p.after }}
+            @for (run of runs; track $index) {
+              @if (run.target) {
+                <u class="kanji-card__target"
+                  ><ng-container
+                    *ngTemplateOutlet="sentenceParts; context: { $implicit: run.parts }"
+                /></u>
+              } @else {
+                <ng-container
+                  *ngTemplateOutlet="sentenceParts; context: { $implicit: run.parts }"
+                />
+              }
+            }
           </p>
+          <!-- Plain text sits in a span (whitespace-only nodes between elements are dropped); wbr
+               marks where the line may wrap. -->
+          <ng-template #sentenceParts let-parts>
+            @for (part of parts; track $index) {
+              @if (part.breakBefore) {
+                <wbr />
+              }
+              @if (part.rt) {
+                <ruby
+                  >{{ part.text
+                  }}<rt class="kana-font--{{ settings.font() }}">{{ part.rt }}</rt></ruby
+                >
+              } @else {
+                <span>{{ part.text }}</span>
+              }
+            }
+          </ng-template>
         }
       </div>
 

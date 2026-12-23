@@ -35,6 +35,19 @@
     </div>
   }
 
+  @if (variant() === 'kanji') {
+    <div class="options-panel__furigana">
+      <p-togglebutton
+        [ngModel]="settings.kanjiFurigana()"
+        [onLabel]="'options.furiganaOn' | translate"
+        [offLabel]="'options.furiganaOff' | translate"
+        onIcon="pi pi-eye"
+        offIcon="pi pi-eye-slash"
+        (onChange)="settings.toggleKanjiFurigana()"
+      />
+    </div>
+  }
+
   <div class="options-panel__reset-area">
     @if (confirming()) {
       <p class="options-panel__prompt">{{ promptKey() | translate }}</p>

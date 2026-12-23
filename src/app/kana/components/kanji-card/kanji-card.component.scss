@@ -50,6 +50,7 @@
   // with a rule under every line but the last: the rules stop 1px short of the bottom one.
   &__sheet {
     --line: 2.6rem;
+    --text: calc(var(--line) * 0.66);
     --pad-y: var(--kat-space-4);
     --pad-x: 1.25rem;
 
@@ -76,10 +77,23 @@
     background: var(--kat-color-sheet);
   }
 
+  // Furigana on: taller lines with the same text, so the readings clear the rule above. Set by
+  // the setting rather than the sentence, so the sheet keeps its height from one question to the
+  // next.
+  &__sheet--furigana {
+    --line: 3.2rem;
+    --text: calc(2.6rem * 0.66);
+  }
+
   &__text {
     margin: 0;
-    font-size: calc(var(--line) * 0.66);
+    font-size: var(--text);
     line-height: var(--line);
+
+    rt {
+      color: var(--kat-color-muted);
+      font-size: 0.45em;
+    }
   }
 
   &__target {
@@ -140,6 +154,11 @@
   @include below-laptop-l {
     &__sheet {
       --line: 2.2rem;
+    }
+
+    &__sheet--furigana {
+      --line: 2.7rem;
+      --text: calc(2.2rem * 0.66);
     }
 
     &__input {

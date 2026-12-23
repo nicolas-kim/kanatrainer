@@ -26,6 +26,7 @@ describe('SettingsService', () => {
 
     expect(service.font()).toBe(KanaFont.NotoSans);
     expect(service.showHint()).toBe(false);
+    expect(service.kanjiFurigana()).toBe(true);
   });
 
   it('setFont updates the signal and persists', () => {
@@ -38,7 +39,31 @@ describe('SettingsService', () => {
     expect(JSON.parse(localStorage.getItem(KEY) as string)).toEqual({
       font: KanaFont.Handwriting,
       showHint: false,
+      kanjiFurigana: true,
     });
+  });
+
+  it('toggleKanjiFurigana flips the flag and persists across instances', () => {
+    const first = create();
+
+    first.toggleKanjiFurigana();
+    TestBed.tick();
+
+    expect(first.kanjiFurigana()).toBe(false);
+    expect(JSON.parse(localStorage.getItem(KEY) as string).kanjiFurigana).toBe(false);
+
+    TestBed.resetTestingModule();
+
+    expect(create().kanjiFurigana()).toBe(false);
+  });
+
+  it('turns kanji furigana on for settings saved before it existed', () => {
+    localStorage.setItem(KEY, JSON.stringify({ font: KanaFont.NotoSerif, showHint: true }));
+
+    const service = create();
+
+    expect(service.showHint()).toBe(true);
+    expect(service.kanjiFurigana()).toBe(true);
   });
 
   it('accepts and persists the Shippori Antique font across instances', () => {
@@ -89,12 +114,16 @@ describe('SettingsService', () => {
   );
 
   it('falls back to defaults for invalid field values', () => {
-    localStorage.setItem(KEY, JSON.stringify({ font: 'comic-sans', showHint: 'yes' }));
+    localStorage.setItem(
+      KEY,
+      JSON.stringify({ font: 'comic-sans', showHint: 'yes', kanjiFurigana: 0 }),
+    );
 
     const service = create();
 
     expect(service.font()).toBe(KanaFont.NotoSans);
     expect(service.showHint()).toBe(false);
+    expect(service.kanjiFurigana()).toBe(true);
   });
 
   it('keeps the valid field when the other is invalid', () => {

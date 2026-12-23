@@ -9,6 +9,7 @@ import {
   untracked,
   viewChild,
 } from '@angular/core';
+import { NgTemplateOutlet } from '@angular/common';
 import { TranslatePipe } from '@ngx-translate/core';
 import { ButtonModule } from 'primeng/button';
 import { InputTextModule } from 'primeng/inputtext';
@@ -16,13 +17,15 @@ import { InputTextModule } from 'primeng/inputtext';
 import { KanjiDataService } from 'app/kana/services/kanji-data.service';
 import { KanjiLessonSelectionService } from 'app/kana/services/kanji-lesson-selection.service';
 import { KanjiQuizService } from 'app/kana/services/kanji-quiz.service';
+import { SettingsService } from 'app/kana/services/settings.service';
 import { dropLineBreaks, isLineBreak } from 'app/kana/utils/answer-field.util';
 import { isComposing } from 'app/kana/utils/ime.util';
+import { helperFurigana, SentenceRun, sentenceRuns } from 'app/kana/utils/sentence-runs.util';
 import { KanjiMeaningComponent } from '../kanji-meaning/kanji-meaning.component';
 
 @Component({
   selector: 'kat-kanji-card',
-  imports: [TranslatePipe, ButtonModule, InputTextModule, KanjiMeaningComponent],
+  imports: [NgTemplateOutlet, TranslatePipe, ButtonModule, InputTextModule, KanjiMeaningComponent],
   templateUrl: './kanji-card.component.html',
   styleUrl: './kanji-card.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -31,6 +34,7 @@ export class KanjiCardComponent {
   protected readonly quiz = inject(KanjiQuizService);
   private readonly selection = inject(KanjiLessonSelectionService);
   private readonly data = inject(KanjiDataService);
+  protected readonly settings = inject(SettingsService);
 
   private readonly answerInput = viewChild<ElementRef<HTMLTextAreaElement>>('answerInput');
 
@@ -58,17 +62,19 @@ export class KanjiCardComponent {
     return 'kanji.emptyState';
   });
 
-  protected readonly parts = computed(() => {
+  /**
+   * The sentence in runs that are or are not the target; with the setting on, the kanji outside
+   * the target carry their furigana (none that would give the answer away).
+   */
+  protected readonly sentence = computed<SentenceRun[] | null>(() => {
     const question = this.quiz.current();
-    if (!question) {
+    if (!question || question.kind === 'alone') {
       return null;
     }
-    const [start, end] = question.target;
-    return {
-      before: question.text.slice(0, start),
-      target: question.text.slice(start, end),
-      after: question.text.slice(end),
-    };
+    const { text, target, furigana } = question;
+    const spans =
+      this.settings.kanjiFurigana() && furigana ? helperFurigana(text, target, furigana) : [];
+    return sentenceRuns(text, target, spans);
   });
 
   constructor() {
@@ -109,7 +115,13 @@ export class KanjiCardComponent {
       return;
     }
     event.preventDefault();
+    // A held Enter repeats: it must not skip question after question.
+    if (event instanceof KeyboardEvent && event.repeat) {
+      return;
+    }
+    // Enter on an empty field skips the question.
     if (input.value.trim() === '') {
+      this.onSkip();
       return;
     }
     this.quiz.submit(input.value);
